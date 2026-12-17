@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "description": "段与段衔接（产品语义）；layout.sectionsLayout[].sectionJoin 引用 id。与 sectionFlow 叠加：flow 管整页节奏，join 管相邻两段边界。",
+  "joins": {
+    "none": "默认：仅段间距",
+    "rule": "上一段结束后细分割线，再进入标题",
+    "spacer-lg": "加大空白，用于篇章切换",
+    "inset-continue": "次段标题左缩进，延续上一 tema",
+    "band-bridge": "奇数段底色带在段边界处收尾（配合 banded）",
+    "stagger-step": "次段整体右缩进一档（配合 stagger）",
+    "figure-attach": "上图所属段落：缩小段顶距，图紧贴上文"
+  },
+  "pairingHints": [
+    "prose 完结 → 多图段：figure-attach + prose-tight",
+    "长文后换题：spacer-lg + rule",
+    "同一主题第二段：inset-continue",
+    "hero 后首段：none 或 spacer-lg"
+  ]
+}

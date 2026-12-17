@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "notes",
+  "slug": "product-studio",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "layers",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "gates",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "sectionJoin": "rule",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "diagram",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "mediaNativeUniform": true,
+      "sectionJoin": "figure-attach",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "roles",
+      "titleVariant": "headline",
+      "bodyVariant": "bullets",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "detail",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "sectionJoin": "spacer-lg",
+      "sectionGlue": "article"
+    }
+  ]
+}

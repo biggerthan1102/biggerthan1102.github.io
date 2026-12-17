@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "kind": "featured",
+  "slug": "kaola-edu",
+  "layoutRef": "../assets/detail-layouts/featured/kaola-edu.json",
+  "meta": {
+    "title": "儿童素质教育 · iOS 客户端",
+    "summary": "面向 3–12 岁的严选素质教育平台：音频、视频与互动课并存，强调家庭场景下的日课推荐与多门类内容编排。",
+    "cover": "../assets/detail-media/kaola/wx-ec530bb5-01.png",
+    "tags": ["素质教育", "严选平台", "家庭场景", "0→1"]
+  },
+  "sections": [
+    {
+      "id": "positioning",
+      "title": "产品定位",
+      "body": "这是一款面向学龄前至小学阶段的儿童素质教育产品，核心思路是用「严选」对抗信息过载：不是单纯堆课量，而是在音频、视频、互动课与家长端内容之间做筛选与组合，覆盖心灵成长、英语、艺术、科学等方向。\n\n公开报道将其类比精品电商的选品逻辑——在 K12 应试内容之外，为家庭提供可长期使用的素质拓展入口，并尝试打造「在线私校」式的连续学习体验，而不是单次购课。"
+    },
+    {
+      "id": "formats",
+      "title": "内容形态与家长场景",
+      "body": "端内同时承载录播课、有声读物、达人讲解、H5 活动页等多种形态。家长的使用路径以「发现—试听/试看—购买或订阅—回放」为主，配合日更内容降低选择成本。\n\n产品与运营稿强调的是「每天打开都有精选」：推荐课缓解选择焦虑，免费日课提供轻量习惯培养，门类导航保证艺术、科学等不偏科。移动端需要稳定承载多媒体播放、活动跳转与权限校验，并使首页信息密度可控。"
+    },
+    {
+      "id": "home-structure",
+      "title": "首页信息架构（大版本）",
+      "body": "夏季一次重大改版把首页拆成多个清晰模块：推荐课程、免费日课、达人讲知识、一起学、有声读物等。官方说明的意图是：首次打开不再面对杂乱列表，而是按模块浏览；老用户也能在保持品牌识别的同时看到编排升级。\n\n左侧通高主图 + 右侧上下宫格，把「总览」与若干模块截图放在同一视口里扫读；素材来自同期公众号稿（非连续录屏）。",
+      "media": [
+        {
+          "src": "../assets/detail-media/kaola/wx-ec530bb5-01.png",
+          "alt": "改版后首页总览",
+          "caption": "首页总览"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-ec530bb5-02.png",
+          "alt": "推荐课程区",
+          "caption": "推荐课程"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-ec530bb5-03.png",
+          "alt": "免费日课",
+          "caption": "免费日课"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-ec530bb5-04.png",
+          "alt": "达人讲知识",
+          "caption": "达人讲"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-ec530bb5-05.png",
+          "alt": "一起学模块",
+          "caption": "一起学"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-ec530bb5-06.jpg",
+          "alt": "充电站与次级栏目",
+          "caption": "充电站"
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "title": "严选与品类拓展",
+      "body": "媒体访谈稿讨论「反垂直类」打法：不以单一学科做深，而是在素质类目上做广并严控质量，形成可扩展的品类货架。对学生而言，这意味着同一账号下可以交替接触编程启蒙、艺术、科学实验等主题；对平台而言，则需要统一的课程容器、标签与运营位。\n\n报道配图中可见门类并列与专题入口的呈现方式，强调「选品」叙事而非纯流量投放。",
+      "media": [
+        {
+          "src": "../assets/detail-media/kaola/wx-0ba80c55-01.jpg",
+          "alt": "严选平台介绍配图",
+          "caption": "品类货架"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-0ba80c55-02.jpg",
+          "alt": "素质教育布局配图",
+          "caption": "素质拓展"
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "title": "专题课与运营故事",
+      "body": "除常规模块外，产品会推出 NIU 课等专题：例如编程启蒙路线，由家长视角讲述学习路径与反馈。用户故事稿重在展示「孩子如何持续上课、家长如何跟进」，侧面说明专题页、打卡与社群运营在端内的露出。\n\n品牌稿《教育，有趣一些，行不行》则从理念层解释为何要把课做得可玩、可读，配合多张示意说明课程呈现与互动形式。",
+      "media": [
+        {
+          "src": "../assets/detail-media/kaola/wx-036cebb8-02.jpg",
+          "alt": "专题课用户故事配图",
+          "caption": "专题课"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-036cebb8-03.jpg",
+          "alt": "家长反馈示意",
+          "caption": "学习反馈"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-d3f41b64-02.png",
+          "alt": "教育理念配图",
+          "caption": "课程形态"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-d3f41b64-03.jpg",
+          "alt": "内容互动示意",
+          "caption": "互动课"
+        }
+      ]
+    },
+    {
+      "id": "private-school",
+      "title": "「家庭私校」叙事",
+      "body": "在产品对外话术中，「在线私校」是一组可感知的承诺：固定节奏的内容更新、分门别类的素质课、以及可回放的家庭学习场景。对应端内，需要长期可调整的导航结构，以便运营替换栏目而不推倒重来。\n\n下列配图来自「对标严选平台」类稿件，展示私校定位下的主视觉与课程编排，与上一节专题内容形成「日常 + 大促/专题」互补。",
+      "media": [
+        {
+          "src": "../assets/detail-media/kaola/wx-e3a81603-02.png",
+          "alt": "在线私校定位配图",
+          "caption": "私校定位"
+        },
+        {
+          "src": "../assets/detail-media/kaola/wx-964c5488-02.jpg",
+          "alt": "媒体报道配图",
+          "caption": "公开报道"
+        }
+      ]
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "教育，有趣一些，行不行",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=16266014175671603830-1797693696522-3317482553&__biz=MzIzNTIwODkyNw==&mid=2652508125&idx=1&sn=d3f41b64edfad1c25bb6faa3d6a1ae8d&chksm=f2bece894627b23971e2aeb14e6e7773a83c502951d7e347806122e53be6ebc9d6c2ca7e2335&scene=7&subscene=10000&clicktime=1797693696&enterid=1797693696&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797693696550&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQk5MklQAFlLwAvjwjogI1cBLZAQIE97dBBAEAAAAAAKezCIT1k2sAAAAOpnltbLcz9gKNyK89dVj0Y6QPSpHmXlubfgosD798Gctrw22UIFHkQ4dri6SFhWc33pdb4jXHUtGnjzYuYs0j4PEzTzk6lc%2F6iXwCWh9Xh%2FfCzM8uSJezCnGwsdR0Wx7lK9u4ScOfTQPzc7odK3EFi92ZjCrOUx5grCTuRcEvHo8UdOAjt9iExrhM9s0srU5NFUc8qyw22gH5UyuAPM21%2FnlLwVkQ%2F%2BxsEpp9M6y9iuVg4jKddZtWH0uzluqZ9QvAUCo%3D&pass_ticket=I0lODjx1WEHmxbNxXpxysm9279dZpnLyxeejHW5OnnQfaMf7xiTjlBloCtFOtTw5ujC%2BLwAcl0jloW%2BoRVaw7w%3D%3D&wx_header=3"
+    },
+    {
+      "label": "在 K12 应试红海中发力素质教育",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=16266014175671603830-1797693688219-7323298358&__biz=MzIzNTIwODkyNw==&mid=2652508206&idx=2&sn=964c5488023821ae10456cd43529b927&chksm=f288fbb686e9433be4e860c3a82fe5f22a73dc6ff9f1c2d0c840fbb29b7a9cff20646f996580&scene=7&subscene=10000&clicktime=1797693688&enterid=1797693688&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797693688242&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQd%2BYqbjySmbEpM4cOatyzCxLZAQIE97dBBAEAAAAAAEoqLOrCEMYAAAAOpnltbLcz9gKNyK89dVj0HbdEDQ%2Fp8sJn2IqPF%2BM9%2FzBz4iiZMcW9wJ3TKdZM1YBDvXuAuLm6SfPA7XveE7OT4WEs%2FF4sPWG0RFYR%2B5q9h%2B6Xb1Ax3dwx%2F65lj9afn9gebxCxJy3UcOdzgIhIY51zTcD8HiIiU2dWcw1yJw9o2c6BH1DKuz34kC7BlLCtqgQApcYQFmZg29KG%2F5OV%2FtisjSacGOajDqBroy763SHis%2Bkq%2FMTZCvsHRGvKrP8DsWA%2Bkeo%3D&pass_ticket=bPkYqs1bkMaA7w4ehtxBThTCL4dqhTUSIT3P63MMwy6TfBNQe3xQFRkDHVrIsYi4YDBE7T9wIwKylGNmL46Azg%3D%3D&wx_header=3"
+    },
+    {
+      "label": "大版本首页改版说明",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=16266014175671603830-1797693651772-9337180042&__biz=MzIzNTIwODkyNw==&mid=2652508791&idx=1&sn=ec530bb5e4c7a106ddeb29728df3afba&chksm=f224db1fe41871f764640e47ce51941a79eeeb3230ae3dcef1f3043f187b9e078040b92ba43b&scene=7&subscene=10000&clicktime=1797693651&enterid=1797693651&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797693651792&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQzM080R1T9Rx1svO8bM1kuRLZAQIE97dBBAEAAAAAAK46CKrZ3aoAAAAOpnltbLcz9gKNyK89dVj0pjyDLYfgtEXOkd%2B7LUXOPfnhmhSbW92blpN5RcnsIyyc%2FHMji6Q2Tk6LCFGca%2Fe0p4Y2D1cs%2FdVaUG30Vno7ASXWvrSu%2B2RuJSMWRRwUKMI5y3lxsguwk0Kn%2B8XNB%2FgsxpHk4tdP7Tnq9z8hVNHQ5PQm8O6gZOuETYANgoRYoet6VmKg00M53YbOaORnHHGAfBb8yQs1dwiy8kNwX95lkNebyhp%2B9v%2BC9NthiRoLh8uPQpk%3D&pass_ticket=w0fC3rYPeHJEMp%2B9gaVD8Ox8FC46%2Baw4tcJK7AqQlyVpEBLq8xbCgMNVXpU%2F0uYbyeC5hoeGTxiXWKamUvM0TQ%3D%3D&wx_header=3"
+    },
+    {
+      "label": "考拉NIU课 | 用户亲测：我家娃的编程路",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=16266014175671603830-1797693576548-7430768985&__biz=MzIzNTIwODkyNw==&mid=2652509264&idx=2&sn=036cebb8f16852e7bdb137ac61cd2643&chksm=f26cef732d58af3c139a2a4a3da70c6fd5d5d85fd374160e517f8cf30eb1f305e6cb56e7e4bc&scene=7&subscene=10000&clicktime=1797693576&enterid=1797693576&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797693576563&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQ7T4Snl%2BA9TX4s8eDtOBgJhLZAQIE97dBBAEAAAAAAApTA37YjHMAAAAOpnltbLcz9gKNyK89dVj0hhEoHU3PiYYJJ2ayzSfDKlYybQeuR9evnExOcWDZrUE7zdWTSEEogM0%2FCeG5Ltda7MzmGkelQ003YjN8vB3z8Vn%2FaMvLm43uKsdW0LwXvAQauYoqiEtV%2BPHTvEucCvwAVbWlBbyrtTLD6e8T688ZcRykDWPtpumafZgt%2FDyECiPXEKlMS3ZlzijHIbOxusyRwD4dUSWpfFMh%2FDidrt4lkCO4G1lgOxBLLPCuBoOkeTX6xec%3D&pass_ticket=3%2BDhKfsEBXgtJV0dsJlWyWq15J0slkW530zEQehauAujR9qqW%2FthEcACeglfLo6RJsYEYr%2F33UbeOsPL4y8b5A%3D%3D&wx_header=3"
+    },
+    {
+      "label": "反垂直类打法的严选素质教育平台",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=16266014175671603830-1797693532709-0255873831&__biz=MzIzNTIwODkyNw==&mid=2652510147&idx=1&sn=0ba80c557778d7aa19b92e6c26b9ad0f&chksm=f27ce9be380c584b57cc62f09633499f80ad5eb3c07e51dccec39f901e003aba5f65258b9f6a&scene=7&subscene=10000&clicktime=1797693532&enterid=1797693532&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797693532725&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQVOX5YsvcX2YK8Hv2aBPiChLZAQIE97dBBAEAAAAAADbmGG0I5mQAAAAOpnltbLcz9gKNyK89dVj0scBRtuxndhO80fIgZPlg1q0zCtNqFcMZGTThQ54Zbg4Rj2dlMID2n2SJxYaE1HzukGwdZyxfMO%2F2j9ePP%2FNSkpFyxWk1CDaFq%2BoG6EmXwcdAzoTvt%2F9vd9Gip3ATSyvVojmb5t2HAf066n0QbPeAI88uoPrpw12UD233SyrS420CGTv57YuWXKu4GwjznvMoOfkW5U4srV3vcQ5kSfozuOOmDlyLI2gYS9PagFkLi4MJGOU%3D&pass_ticket=HNOcyRSG1mO6QTlu9j%2FsRdvDDXGkvtVTBqV2bRPdMo0vkLPmn9S7Yi%2Bk%2FONcciRKureEyxzfBn1%2Fy6o7CwDDdA%3D%3D&wx_header=3"
+    },
+    {
+      "label": "儿童素质教育在线私校",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=16266014175671603830-1797693393999-3425311686&__biz=MzIzNTIwODkyNw==&mid=2652510120&idx=2&sn=e3a81603954a9eac0b06ffb810ad9593&chksm=f247de37a374cb03ee0f13806559839ddd9ab546d1e47f50a9895a8152b42927437bb3003526&scene=7&subscene=10000&clicktime=1797693394&enterid=1797693394&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797693394023&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQELBo8PPaJ77%2BJBLm3xsXihLZAQIE97dBBAEAAAAAAA7oI2TMnjcAAAAOpnltbLcz9gKNyK89dVj0bdyafw1v57VMkgAm1n9iM1xTMGQsP9zbVv6WbF8rx%2BZ%2F0G%2BGbfsCBuWEgFsqXdhFM5hMesmX%2B6c1hLcooDh0JRnMkFaBXWX%2FUTcLqswJl5tIE4O%2Fy7O4U%2FHcHsmGR7oGX%2FnK8yqJ3Lrxwisp%2FNtPyrRylP5qettJRTA3K3%2BSVqy4YiAqXFU17DJFns%2FYe3pgJKdb8wgEN5FT6BVaIixUMVJTEuOENdIXhMYdXqVgGKqZKHo%3D&pass_ticket=MUs6NuEl0LIZi79QuhdrsedljXZTwDvdCe42Bnz119o2ogBkqlO6VOVfbHKCk%2FBMfCpUFM4SyFoDwNuhQJqEpA%3D%3D&wx_header=3"
+    }
+  ]
+}

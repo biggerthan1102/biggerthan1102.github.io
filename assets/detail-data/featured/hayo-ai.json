@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "kind": "featured",
+  "slug": "hayo-ai",
+  "layoutRef": "../assets/detail-layouts/featured/hayo-ai.json",
+  "meta": {
+    "title": "生成式 AI · 对话与绘画",
+    "summary": "集成对话、绘画、指令库与工具发现的综合性 AI 客户端，支持多端与多语言社区。",
+    "cover": "../assets/detail-media/hayo/wx-85a39d79-00.png",
+    "tags": ["生成式 AI", "对话", "绘画", "指令库", "工具发现"]
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "产品概览",
+      "body": "这是一款把 AI 聊天、图像生成、指令模板、工具索引和社区互动放进同一套账户体系的综合性应用。公开报道将其描述为「全家桶」：用户可以在手机、桌面与网页之间切换，使用同一套指令与工作台，完成写作、办公文案、学习辅导与创作类任务。\n\n对话侧接入大语言模型能力，支持多轮追问与长文展开；创作侧提供绘画工作板与历史记录；运营侧通过指令库降低新手上手成本，并以工具库整理外部热门 AI 服务。产品还强调响应速度与全球化使用——多语言界面与跨国用户交流在报道中被反复提及。"
+    },
+    {
+      "id": "platform",
+      "title": "平台能力",
+      "body": "以下截图来自第三方体验稿，展示多端入口、300+ 指令、AI 工具库、个人工作台，以及对话界面的布局。它们说明当时对外宣传的功能边界：并不是单一聊天窗，而是「发现指令 → 进入工作台 → 产出结果 → 回到社区」的完整路径。\n\n三列瀑布在纵向与横向上错开高度，贴近内容平台的拼贴感；图注对应稿件栏目名称，不代表单一版本连续录屏。",
+      "media": [
+        {
+          "src": "../assets/detail-media/hayo/wx-85a39d79-01.jpg",
+          "alt": "客户端矩阵",
+          "caption": "多端",
+          "tile": "tall"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-85a39d79-02.png",
+          "alt": "指令库",
+          "caption": "指令库"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-85a39d79-03.png",
+          "alt": "工具库",
+          "caption": "工具库"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-85a39d79-04.png",
+          "alt": "个人工作台",
+          "caption": "工作台"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-85a39d79-05.png",
+          "alt": "对话界面",
+          "caption": "对话"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-85a39d79-06.jpg",
+          "alt": "社区与多语言",
+          "caption": "社区"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "对话与写作场景",
+      "body": "另一组稿件用具体任务演示模型能力：请假条、会议通知、教案、年终总结、代码片段与论文大纲等。叙事重点是「用自然语言描述需求，即可得到可继续迭代的长文」，并展示如何通过「继续」指令逐段展开。\n\n这类场景对移动端提出的要求包括：会话上下文可见、长文滚动性能、以及复制/分享的顺手程度。下列瀑布网格统一裁切比例，方便纵向扫读多组示例。",
+      "media": [
+        {
+          "src": "../assets/detail-media/hayo/wx-4e6bf84f-00.png",
+          "alt": "写作示例",
+          "caption": "写作"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-4e6bf84f-01.png",
+          "alt": "办公文案",
+          "caption": "办公"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-4e6bf84f-02.png",
+          "alt": "教案",
+          "caption": "教案"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-4e6bf84f-03.png",
+          "alt": "长文生成",
+          "caption": "长文"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-4e6bf84f-04.png",
+          "alt": "代码示例",
+          "caption": "代码"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-4e6bf84f-05.png",
+          "alt": "论文大纲",
+          "caption": "论文"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-96d4adea-01.png",
+          "alt": "产品推荐稿截图",
+          "caption": "能力总览"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-96d4adea-02.png",
+          "alt": "绘画入口",
+          "caption": "绘画"
+        }
+      ]
+    },
+    {
+      "id": "creative",
+      "title": "图像与扩展能力",
+      "body": "绘画与换脸等活动能力在独立稿件中出现：前者强调 Stable Diffusion 类工作流，后者展示短视频/图片玩法。对产品而言，它们通常作为运营模块挂载在主导航或活动位，与账户、权限和内容审核策略一致。\n\n四宫格呈现同一稿件中的关键步骤帧，尺寸统一，便于快速对比流程与结果页。",
+      "media": [
+        {
+          "src": "../assets/detail-media/hayo/wx-3699ec40-00.png",
+          "alt": "换脸活动入口",
+          "caption": "活动入口"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-3699ec40-01.png",
+          "alt": "换脸流程",
+          "caption": "流程"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-3699ec40-02.png",
+          "alt": "效果页",
+          "caption": "效果"
+        },
+        {
+          "src": "../assets/detail-media/hayo/wx-3699ec40-03.png",
+          "alt": "结果分享",
+          "caption": "分享"
+        }
+      ]
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "分享一款免费好用的AI工具（知乎专栏）",
+      "href": "https://zhuanlan.zhihu.com/p/679919873"
+    },
+    {
+      "label": "程序员训练师 - Hayo AI（知乎专栏）",
+      "href": "https://zhuanlan.zhihu.com/p/630088661"
+    },
+    {
+      "label": "新手如何使用 AI 工具（知乎问答）",
+      "href": "https://www.zhihu.com/question/594899226/answer/3011893462"
+    },
+    {
+      "label": "全家桶式的AI平台，竟然免费，颠覆了我的想象！",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=17926397770151047277-1797685823515-9855329310&__biz=Mzg5Nzk3NzY2MQ==&mid=2247500597&idx=1&sn=85a39d79a4dd3d9dc1299e8acf57abf8&chksm=c161ce9847498d74c216d5e30ffb83601977d99ff7bbf1377d14e75b304e580972dc89a46842&scene=7&subscene=10000&clicktime=1797685828&enterid=1797685828&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797685828052&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQKnZ4jrz9biu5WdFFI29HiRLZAQIE97dBBAEAAAAAACCQCV8yq2YAAAAOpnltbLcz9gKNyK89dVj0DuPLKyKqkL%2B0TS67EPnCB6fDgC69tP4ysAf%2FZ%2BxTA4b%2BUexUafL0aH5g9Un49gPydaOgVs1OMU7TZdGqsOZYoVrLwAKyg%2BrEz24VsPzcTNonwb%2BZb1fXmuwoEXdjG8K2WD1ubxRwmdZJ6vhGflXTHs04AP1AEno6WV4sbhlE9pX2uU%2Bj58JggtQ8SyhBHjHjKKzsBFL9QQZAc6JUcKW03PMjyIeXSifkQ44uwJHJnFrFuAM%3D&pass_ticket=bdtzSkINVOUgVn1fmC5PLNk8LFq2K7ZUtlC6SnHQZEJgzt3N%2Fq2P%2FWDpPKPMuyRfxshOp02PffJMGBXSxGsQjg%3D%3D&wx_header=3"
+    },
+    {
+      "label": "推荐一个好用AI工具：融合ChatGPT、Stable Diffusion",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=8838282280742799349-1797696197548-7764448620&__biz=Mzg3Njc3NTc4OQ==&mid=2247483706&idx=1&sn=96d4adea0ca9ecc9eb4721a990bcb7b7&chksm=ce8c9ab11f13bcf3953cbbe0b4071ff226b91e410baac6939e6e0e90d6f718ccab345bf905ce&scene=7&subscene=10000&clicktime=1797696233&enterid=1797696233&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797696233018&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQZiQf%2BjEkw5XO%2FbqEMRW%2BrxLZAQIE97dBBAEAAAAAAMbTFfYGoGkAAAAOpnltbLcz9gKNyK89dVj0aJV6LZn2O7XH32otnMmNS%2FK%2F4ckKZM8E5lyOyBrdEDi4f2ImStuKLWkkKaPPTGFiyrvikSgbzvM8FiM8ORUstWRo00L73nnAQzflXhQBq12gXkdozNTv3zm9%2FRYFcY7z3UzuKiV1CUm5kGGdjU7kv1O5xdbeaXGp%2FaD8A0s6Lx%2FktHXiEOInTb6GFaacgWF8zT4D4Tz60UDCScBchjF6qak45%2BY6XxFfOKw1NyZ%2FoHVxMsU%3D&pass_ticket=ehPQSp55SC%2FusT2aFi5YA7qvgDmDNaWi1GCrhs0pelfnKiQyle0PmoGYupwAvUTYdI0CE7AReQtDgHKqTY%2FwyA%3D%3D&wx_header=3"
+    },
+    {
+      "label": "所有人都能用的 ChatGPT 写作助手",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=8838282280742799349-1797696233006-8859242840&__biz=MzI0MTI4MTQ2OA==&mid=2247483753&idx=1&sn=4e6bf84f0d03b2f187fc25dc2aa8d768&chksm=e90cb1bade7b38ac01375b4ac4a16e9049e381af3379edd828445eaa59d24bd5e97701ef1d28&scene=7&subscene=10000&clicktime=1797696244&enterid=1797696244&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797696244366&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQdacyRtlI9kTeBd7ac6anPxLZAQIE97dBBAEAAAAAAPptDbp06OAAAAAOpnltbLcz9gKNyK89dVj0ajAjyc2Z4zmoyrPZbEPs1jcb9sq9t8idyRge0bVGCvcCRdXANALACqmYsmpw9gLu%2BTPOH%2BkJ9AHrtVYhKehYg6Oz%2BCraUu%2Bsvs2G6blwoOTry15rJSYbLV8j%2BCbszGcUpudU3D3YzfvjgZGJppT0RT1X6QQjTjI6m3Wblol3MjGECRBPMQzLvTnYuOwoDJ%2BOr7XMTrcbgWVZKzVLC5jEq20b20mAyQtepje1mu%2BZIFtxOu0%3D&pass_ticket=jBHkVsW1GK4ZNAcx18XnB3ltJ0lrbSwNyQgeM1Nu2j6YTY%2B3fWhpo%2FnxmTO1pBCB1NRLmZAXio908Q3HAFPxpw%3D%3D&wx_header=3"
+    },
+    {
+      "label": "一键AI换脸：轻松转换您的视频和图片",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=8838282280742799349-1797696244360-4475514070&__biz=Mzk0MjQ5NDc2NA==&mid=2247484759&idx=1&sn=3699ec406659d241b4f70762ec981de9&chksm=c3a8abff0dada825cc70e79e72a806f5ccccc8e0116d2aba1ad17c384b6691e38bbd86d87326&scene=7&subscene=10000&clicktime=1797696265&enterid=1797696265&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797696265682&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQhgQxeF0l9%2FHnEpdJyXasHRLZAQIE97dBBAEAAAAAANzRMNEbHVkAAAAOpnltbLcz9gKNyK89dVj01JSfL16Gp1lX3qvaCqvKEAV4RI7n4SLtIimsXj5GGW6y93zc766D7BaUJqpmRQkJAK6VUQLDRBsaN4FIS%2FxJrj3r7kbxuyaT4l9saXFyueIwEApoVj2fbwMyicdxUPHtohRtH0jmownYgJ3SOe6QRfVkPTYdKJ%2Fi%2BJaXXvtnmyViJiysBfQGyGKdWlAyjFolPEP2Fcc8CIqF28%2FRWn2ZI0YcspEpXTR5JOAuICG3BSCiRIg%3D&pass_ticket=bQCudkGAR0KQEbuxdrMB7Cjz5n8q0m0i2yB297M1zcfs4FUFi249YtCe%2FXkz97HxF1crn7DP8Ytf%2Fokfh8OGRw%3D%3D&wx_header=3"
+    }
+  ]
+}

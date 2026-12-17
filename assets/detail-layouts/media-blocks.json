@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "description": "图廊块与段内衔接（对齐 xiumi decorations 的 slot 思路）；renderer 读取本文件，layout 的 mediaLayout 填 block id。",
+  "sectionGlue": {
+    "article": "标题 → 正文（1.25rem）→ 图廊（1.75rem）；段与段 2.5rem",
+    "prose-tight": "标题与正文 0.75rem；正文与图 1.25rem",
+    "figure-focus": "短导语 + 大图主导，正文最大宽 42rem",
+    "callout": "浅底提示块后再接正文"
+  },
+  "blocks": {
+    "single": { "class": "single", "uniform": false, "count": [1, 1] },
+    "single-inset": { "class": "single-inset", "uniform": false, "count": [1, 1] },
+    "pair": { "class": "pair", "uniform": true, "cellRatio": "4/3", "count": [2, 2] },
+    "grid-3": { "class": "grid-3", "uniform": true, "cellRatio": "4/3", "count": [3, 3] },
+    "grid-2x2": { "class": "grid-2x2", "uniform": true, "cellRatio": "4/3", "count": [4, 4] },
+    "grid-4": { "class": "grid-4", "uniform": true, "cellRatio": "1/1", "count": [4, 4] },
+    "grid-3-bento": {
+      "class": "grid-3-bento",
+      "uniform": true,
+      "cellRatio": "4/3",
+      "count": [3, 9],
+      "note": "三列等高网格，多图自动换行"
+    },
+    "zigzag-lr": {
+      "class": "zigzag-lr",
+      "uniform": true,
+      "cellRatio": "16/10",
+      "count": [2, 2],
+      "note": "上图偏左、下图偏右"
+    },
+    "zigzag-rl": {
+      "class": "zigzag-rl",
+      "uniform": true,
+      "cellRatio": "16/10",
+      "count": [2, 2]
+    },
+    "stack-90": {
+      "class": "stack-90",
+      "uniform": true,
+      "cellRatio": "16/10",
+      "count": [2, 4],
+      "note": "居中窄宽竖叠"
+    },
+    "gallery-grid": {
+      "class": "gallery-grid",
+      "uniform": true,
+      "cellRatio": "4/3",
+      "nativeUniform": "auto",
+      "count": [2, 24]
+    },
+    "gallery-masonry": {
+      "class": "gallery-masonry",
+      "uniform": true,
+      "cellRatio": "4/3",
+      "count": [2, 24]
+    },
+    "stack": { "class": "stack", "uniform": true, "cellRatio": "16/10", "count": [2, 12] },
+    "side-69-31": {
+      "class": "side-69-31",
+      "uniform": true,
+      "cellRatio": "4/3",
+      "count": [2, 2],
+      "note": "左 69% 右 31%（xiumi image_side_69_31）"
+    },
+    "center-70": {
+      "class": "center-70",
+      "uniform": true,
+      "cellRatio": "16/10",
+      "count": [1, 1]
+    },
+    "stack-overlap": {
+      "class": "stack-overlap",
+      "uniform": true,
+      "cellRatio": "16/10",
+      "count": [2, 2],
+      "note": "第二张轻微上移叠压"
+    },
+    "grid-3-plus-1": {
+      "class": "grid-3-plus-1",
+      "uniform": true,
+      "cellRatio": "4/3",
+      "count": [4, 4],
+      "note": "上三下宽底"
+    },
+    "device-stack": {
+      "class": "device-stack",
+      "uniform": false,
+      "count": [2, 2],
+      "note": "双图叠放错位（图1）"
+    },
+    "masonry-3-col": {
+      "class": "masonry-3-col",
+      "uniform": false,
+      "variableTile": true,
+      "count": [3, 18],
+      "note": "三列瀑布，media[].tile: tall|normal"
+    },
+    "mosaic-feature-left": {
+      "class": "mosaic-feature-left",
+      "uniform": false,
+      "count": [4, 5],
+      "note": "左列通高 + 右两列上下（图4）"
+    },
+    "marquee-rows": {
+      "class": "marquee-rows",
+      "uniform": true,
+      "cellRatio": "16/9",
+      "count": [6, 24],
+      "note": "多行横向交错滚动（图2）"
+    },
+    "marquee-cols": {
+      "class": "marquee-cols",
+      "uniform": true,
+      "cellRatio": "3/4",
+      "count": [6, 24],
+      "note": "多列竖向交错滚动"
+    },
+    "grid-equal": {
+      "class": "grid-equal",
+      "uniform": true,
+      "cellRatio": "1/1",
+      "count": [2, 12],
+      "note": "基本等分宫格"
+    },
+    "mosaic-feature-right": {
+      "class": "mosaic-feature-right",
+      "uniform": false,
+      "count": [4, 5],
+      "note": "右列通高 + 左两列上下"
+    },
+    "zigzag-stack-3": {
+      "class": "zigzag-stack-3",
+      "uniform": true,
+      "cellRatio": "16/10",
+      "count": [3, 6],
+      "note": "三图纵向左右错位交替"
+    },
+    "bento-2-1": {
+      "class": "bento-2-1",
+      "uniform": true,
+      "cellRatio": "4/3",
+      "count": [3, 3],
+      "note": "上二下一宽"
+    },
+    "cols-2-stagger": {
+      "class": "cols-2-stagger",
+      "uniform": true,
+      "cellRatio": "3/4",
+      "count": [4, 12],
+      "note": "双列纵向错半格"
+    },
+    "panorama": {
+      "class": "panorama",
+      "uniform": false,
+      "cellRatio": "21/9",
+      "count": [1, 1],
+      "note": "宽幅横幅单图"
+    },
+    "thumb-rail": {
+      "class": "thumb-rail",
+      "uniform": true,
+      "cellRatio": "1/1",
+      "count": [2, 10],
+      "note": "小圆角缩略条（非 auto-scroll）"
+    },
+    "combo-mosaic-zigzag": {
+      "class": "combo-mosaic-zigzag",
+      "composite": [
+        { "layout": "mosaic-feature-left", "count": 5 },
+        { "layout": "zigzag-lr", "count": 2, "gap": "lg" }
+      ],
+      "note": "预设：左通高宫格 + 双图错位"
+    },
+    "combo-mosaic-marquee": {
+      "class": "combo-mosaic-marquee",
+      "composite": [
+        { "layout": "mosaic-feature-left", "count": 5 },
+        { "layout": "marquee-rows", "count": 6, "gap": "lg" }
+      ]
+    },
+    "combo-zigzag-masonry": {
+      "class": "combo-zigzag-masonry",
+      "composite": [
+        { "layout": "zigzag-lr", "count": 2 },
+        { "layout": "masonry-3-col", "count": 6, "gap": "lg" }
+      ]
+    },
+    "combo-split-band": {
+      "class": "combo-split-band",
+      "composite": [
+        { "layout": "side-69-31", "count": 2 },
+        { "layout": "thumb-rail", "count": 4, "gap": "md" }
+      ]
+    }
+  }
+}

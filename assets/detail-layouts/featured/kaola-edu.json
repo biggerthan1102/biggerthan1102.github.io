@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "kind": "featured",
+  "slug": "kaola-edu",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "positioning",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "formats",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "home-structure",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "contentLayout": "stack-figure-top",
+      "mediaLayout": "none",
+      "mediaStack": [
+        { "layout": "mosaic-feature-left", "count": 5 },
+        { "layout": "zigzag-lr", "count": 2, "gap": "lg" }
+      ],
+      "layoutRationale": "同段两节奏：主拼贴 + 双图错位",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "selection",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "contentLayout": "split-figure-left",
+      "mediaLayout": "zigzag-lr",
+      "sectionGlue": "figure-focus"
+    },
+    {
+      "id": "topics",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "mediaStack": [
+        { "layout": "gallery-grid", "count": 2 },
+        { "layout": "gallery-grid", "count": 4, "gap": "lg" }
+      ],
+      "mediaNativeUniform": true,
+      "layoutRationale": "错位导语 + 瀑布扫读专题稿",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "private-school",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "mediaNativeUniform": true,
+      "sectionGlue": "article"
+    }
+  ]
+}

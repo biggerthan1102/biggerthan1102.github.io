@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "kind": "featured",
+  "slug": "hayo-ai",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "overview",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "platform",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "contentLayout": "split-figure-right",
+      "mediaLayout": "masonry-3-col",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "writing",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "creative",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "mediaCellRatio": "1/2",
+      "sectionGlue": "figure-focus"
+    }
+  ]
+}

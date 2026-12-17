@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "featured",
+  "slug": "lingochamp",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "product",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "learning-loop",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "pair",
+      "sectionGlue": "figure-focus"
+    },
+    {
+      "id": "pay-visual",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "zigzag-rl",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "screens",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "mediaNativeUniform": true,
+      "sectionGlue": "prose-tight"
+    }
+  ]
+}

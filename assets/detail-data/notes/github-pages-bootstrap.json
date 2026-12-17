@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "kind": "notes",
+  "slug": "github-pages-bootstrap",
+  "layoutRef": "../assets/detail-layouts/notes/github-pages-bootstrap.json",
+  "meta": {
+    "title": "GitHub Pages 建站与推送",
+    "summary": "公开 Skill：Cookie/SSH/Playwright 建仓、首次 push 与 site_dir 本地 serve（8790）。",
+    "cover": "../assets/detail-media/notes/ghp-bootstrap-steps.svg",
+    "tags": ["Pages", "Skill"]
+  },
+  "sections": [
+    {
+      "id": "what",
+      "title": "解决什么",
+      "body": "把「新机器 + 新 GitHub 账号 → 拥有可访问的 `user.github.io`」拆成可重复脚本：导出 Chrome 的 github.com Cookie、确保 SSH、用 Playwright 创建用户站仓库、`git push` 后用 curl 验证 200。\n\nSkill **不负责**站内视觉与 IA；`site_dir` 里的页面由具体项目 BRIEF/SPEC 演进。bootstrap 只处理鉴权、建仓与首次推送。"
+    },
+    {
+      "id": "workflow",
+      "title": "bootstrap.sh 编排",
+      "body": "典型顺序：读取本机 `config.json`（已 gitignore）→ 导出 Cookie → 检查/生成 SSH 公钥 → `github_pages_autosetup.py` 建仓并尝试网页添加 Deploy Key → 在 `site_dir` 执行 push。退出码 **10** 表示 SSH 未通：脚本会把公钥放进剪贴板并打开系统设置，用户粘贴后重跑即可。\n\n换账号必须同步更新 `github_user`、`github_email`、Cookie 与（如需）新的 `site_dir` 或 remote。"
+    },
+    {
+      "id": "diagram",
+      "title": "流程示意",
+      "body": "左图为 Skill 包内脚本与配置；右图为 GitHub 侧用户站仓库。示意对齐 SKILL 正文，非营销稿。",
+      "media": [
+        {
+          "src": "../assets/detail-media/notes/ghp-bootstrap-steps.svg",
+          "alt": "bootstrap 四步",
+          "caption": "编排步骤"
+        },
+        {
+          "src": "../assets/detail-media/notes/ghp-serve-preview.svg",
+          "alt": "push 后线上与本地关系",
+          "caption": "远端与本地"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "title": "site_dir 与本地预览",
+      "body": "空壳约定见 Skill `default-site-scaffold`：`index.html` + `serve.sh` 默认 **8790** 端口。日常改页面只在 `site_dir` 内迭代并 push，不必重复跑 bootstrap。",
+      "media": [
+        {
+          "src": "../assets/detail-media/notes/ghp-serve-preview.svg",
+          "alt": "serve.sh 预览",
+          "caption": "本地预览"
+        },
+        {
+          "src": "../assets/detail-media/notes/ghp-bootstrap-steps.svg",
+          "alt": "config 字段",
+          "caption": "config"
+        }
+      ]
+    },
+    {
+      "id": "whatnot",
+      "title": "明确不做",
+      "body": "不写个人站详情契约、不替代 product-studio 档案流程，不把某一项目的页面规范塞进 bootstrap 的 `references/`。若 `site_dir` 已有内容，脚本优先 push，不强行覆盖页面。"
+    }
+  ]
+}

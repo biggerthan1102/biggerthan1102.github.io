@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "featured": [
+    {
+      "slug": "meeting-sdk",
+      "subtitle": "会议 RTE",
+      "title": "会议 SDK · 大型会场",
+      "cover": "assets/works/meeting-1.webp"
+    },
+    {
+      "slug": "hayo-ai",
+      "subtitle": "生成式 AI",
+      "title": "生成式 AI · 对话与绘画",
+      "cover": "assets/works/hayo-1.webp"
+    },
+    {
+      "slug": "lingochamp",
+      "subtitle": "教育",
+      "title": "海外英语学习 · 语聊与订阅",
+      "cover": "assets/works/lingochamp-1.webp"
+    },
+    {
+      "slug": "kaola-edu",
+      "subtitle": "教育 App",
+      "title": "儿童素质教育 · iOS 客户端",
+      "cover": "assets/works/kaola-cover.webp"
+    }
+  ],
+  "other": [
+    {
+      "slug": "xiumi",
+      "subtitle": "图文工具",
+      "title": "Word → 秀米排版流水线",
+      "cover": "assets/works/xiumi-cover.webp"
+    }
+  ],
+  "notes": [
+    {
+      "slug": "github-pages-bootstrap",
+      "subtitle": "Skill",
+      "title": "GitHub Pages 建站与推送",
+      "cover": "assets/detail-media/notes/ghp-bootstrap-steps.svg"
+    },
+    {
+      "slug": "product-studio",
+      "subtitle": "Skill",
+      "title": "多角色交付与门禁",
+      "cover": "assets/detail-media/notes/studio-gates-flow.svg"
+    },
+    {
+      "slug": "personal-pages",
+      "subtitle": "档案",
+      "title": "本站 B/C 档案与成稿分离",
+      "cover": "assets/detail-media/notes/detail-template-stack.svg"
+    }
+  ]
+}

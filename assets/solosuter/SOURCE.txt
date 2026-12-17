@@ -1,0 +1,5 @@
+Solosuter (#14414) demo assets mirrored from:
+https://v.bootstrapmb.com/2023/12/i2sm914414/
+
+Resume v1 uses demo HTML/CSS/JS for pixel parity. Replace with owned content in later passes.
+plugins-site.js / scripts-site.js: removed bootstrapmb hotlink redirect from demo plugins.js & scripts.js.

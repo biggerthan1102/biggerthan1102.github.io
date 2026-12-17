@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "kind": "notes",
+  "slug": "personal-pages",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "split",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "layout-data",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "sectionJoin": "rule",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "registry",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "center-70",
+      "sectionJoin": "figure-attach",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "diagram",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "pair",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "rules",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "sectionJoin": "rule",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "blocks",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "mosaic-feature-right",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "figure-focus"
+    },
+    {
+      "id": "mix",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "mediaStack": [
+        { "layout": "bento-2-1", "count": 3 },
+        { "layout": "thumb-rail", "count": 4, "gap": "lg" },
+        { "layout": "zigzag-stack-3", "count": 3, "gap": "md" }
+      ],
+      "layoutRationale": "mediaStack 三段混排演示",
+      "sectionJoin": "rule",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "motion",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "marquee-rows",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "backdrop",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "contentLayout": "figure-backdrop",
+      "mediaLayout": "single",
+      "sectionJoin": "spacer-lg",
+      "sectionGlue": "callout"
+    },
+    {
+      "id": "demo",
+      "titleVariant": "headline",
+      "bodyVariant": "bullets",
+      "sectionJoin": "rule",
+      "sectionGlue": "article"
+    }
+  ]
+}

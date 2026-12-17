@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "kind": "notes",
+  "slug": "personal-pages",
+  "layoutRef": "../assets/detail-layouts/notes/personal-pages.json",
+  "meta": {
+    "title": "本站 B/C 档案与成稿分离",
+    "summary": "v4 首页 + 详情：layout/data 拆分、media-blocks 与 section-transitions 产品配置。",
+    "cover": "../assets/detail-media/notes/detail-template-stack.svg",
+    "tags": ["档案", "Pages"]
+  },
+  "sections": [
+    {
+      "id": "split",
+      "title": "成稿在哪",
+      "body": "`studio-projects/personal-pages` 保存可分享的 BRIEF-v4、详情数据契约、设计签收与 TECH/SELFTEST。个人项目长文、公众号稿图与 layout 实例在 **biggerthan1102.github.io**；档案目录不展开商号正文。\n\ntemp-ref 与取材说明只在 B 层 notes，Agent 按规则写入 repo 的 `detail-data`，而不是回写 skills。"
+    },
+    {
+      "id": "layout-data",
+      "title": "layout 与 data",
+      "body": "每详情页：`detail-layouts/{kind}/{slug}.json` 声明页顶、段间 `sectionFlow`、每段的 `titleVariant` / `bodyVariant` / `mediaLayout` 或 **`mediaStack[]`** / `contentLayout` / **`sectionGlue` / `sectionJoin`**；`detail-data` 只写 meta、段落正文、`media[]` 与 `relatedLinks`。renderer 按 `section.id` 合并，HTML 薄壳不变。"
+    },
+    {
+      "id": "rules",
+      "title": "模板怎么选（不是随机）",
+      "body": "renderer **不会**随机挑版式：只读 layout 里写死的 `mediaLayout`、`mediaStack` 或 `contentLayout`。选用顺序与 when-use 表见 `layout-selection-rules.json`（产品语义 + 设计 token 分工也在该文件）。可选 `layoutRationale` 写在 layout 段配置，供 UAT 核对意图。\n\n需要同段两种节奏时，用 `mediaStack` 按顺序切 `media[]`；多页重复的组合可登记为 composite block（如 `combo-mosaic-zigzag`），等价于封装好的 stack。"
+    },
+    {
+      "id": "registry",
+      "title": "产品配置栈",
+      "body": "`registry.json` 登记枚举；`media-blocks.json` 登记图廊块（对齐 xiumi slot）；`section-transitions.json` 登记段间衔接。新增块时先改登记文件与 CSS，再在实例 layout 引用 block id。",
+      "media": [
+        {
+          "src": "../assets/detail-media/notes/detail-template-stack.svg",
+          "alt": "配置栈示意",
+          "caption": "配置栈"
+        }
+      ]
+    },
+    {
+      "id": "diagram",
+      "title": "分层示意",
+      "body": "左：档案与 Skill（契约与门禁）；右：Pages 仓（manifest + 代表详情 + renderer）。",
+      "media": [
+        {
+          "src": "../assets/detail-media/notes/studio-abc-layers.svg",
+          "alt": "A B C 与 repo",
+          "caption": "档案 vs repo"
+        },
+        {
+          "src": "../assets/detail-media/notes/detail-template-stack.svg",
+          "alt": "模板合并",
+          "caption": "merge"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "title": "图廊块登记（摘）",
+      "body": "除等分宫格外，`media-blocks.json` 还包括：device-stack、zigzag 系、masonry / mosaic 左右通高、bento-2-1、thumb-rail、marquee、composite 预设等。本段用 `mosaic-feature-right` 单块。图文混排见 `content-layouts.json`。",
+      "media": [
+        {
+          "src": "../assets/detail-media/notes/detail-template-stack.svg",
+          "alt": "左列通高",
+          "caption": "feat",
+          "tile": "tall"
+        },
+        {
+          "src": "../assets/detail-media/notes/studio-gates-flow.svg",
+          "alt": "栅格 A"
+        },
+        {
+          "src": "../assets/detail-media/notes/ghp-serve-preview.svg",
+          "alt": "栅格 B"
+        },
+        {
+          "src": "../assets/detail-media/notes/studio-abc-layers.svg",
+          "alt": "栅格 C"
+        },
+        {
+          "src": "../assets/detail-media/notes/ghp-bootstrap-steps.svg",
+          "alt": "栅格 D"
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "title": "同段混排（mediaStack）",
+      "body": "一段内先 2+1 bento，再缩略条，再三图纵向 zigzag。顺序与 `count` 在 layout 写明；剩余图会落到末尾 `gallery-grid`（安全兜底）。",
+      "media": [
+        { "src": "../assets/detail-media/notes/detail-template-stack.svg", "alt": "bento A" },
+        { "src": "../assets/detail-media/notes/studio-gates-flow.svg", "alt": "bento B" },
+        { "src": "../assets/detail-media/notes/ghp-bootstrap-steps.svg", "alt": "bento wide" },
+        { "src": "../assets/detail-media/notes/ghp-serve-preview.svg", "alt": "thumb 1" },
+        { "src": "../assets/detail-media/notes/studio-abc-layers.svg", "alt": "thumb 2" },
+        { "src": "../assets/detail-media/xiumi/themes-page.svg", "alt": "thumb 3" },
+        { "src": "../assets/detail-media/xiumi/push-bookmark.svg", "alt": "thumb 4" },
+        { "src": "../assets/detail-media/xiumi/compare-three-col.svg", "alt": "zigzag 1" },
+        { "src": "../assets/detail-media/xiumi/convert-modal.svg", "alt": "zigzag 2" },
+        { "src": "../assets/detail-media/notes/detail-template-stack.svg", "alt": "zigzag 3" }
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "滚动行（产品能力演示）",
+      "body": "多行横向交错滚动用于 Logo 墙、标签带；竖向 `marquee-cols` 适合竖卡瀑布。代表项目正文图廊默认不用横滑条，但登记能力须完整，并在 `prefers-reduced-motion` 下自动静态换行。",
+      "media": [
+        {
+          "src": "../assets/detail-media/notes/ghp-bootstrap-steps.svg",
+          "alt": "chip 1"
+        },
+        {
+          "src": "../assets/detail-media/notes/studio-gates-flow.svg",
+          "alt": "chip 2"
+        },
+        {
+          "src": "../assets/detail-media/notes/detail-template-stack.svg",
+          "alt": "chip 3"
+        },
+        {
+          "src": "../assets/detail-media/notes/ghp-serve-preview.svg",
+          "alt": "chip 4"
+        },
+        {
+          "src": "../assets/detail-media/notes/studio-abc-layers.svg",
+          "alt": "chip 5"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/themes-page.svg",
+          "alt": "chip 6"
+        }
+      ]
+    },
+    {
+      "id": "backdrop",
+      "title": "图作背景（hero 文案压图）",
+      "body": "单图铺底 + 渐变遮罩，文案叠在左侧；对应内容平台的精选卡/横幅。段内字段 `contentLayout: figure-backdrop`，首图作背景，其余图仍可跟在后面用宫格展示。",
+      "media": [
+        {
+          "src": "../assets/detail-media/xiumi/compare-three-col.svg",
+          "alt": "背景示意"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "AC 覆盖（代表页）",
+      "body": "- 图廊：`media-blocks.json` block + composite + 本页 mediaStack\n- 选用：`layout-selection-rules.json`（显式配置，非随机）\n- 衔接：`section-transitions.json` + `sectionGlue`\n- 图文：`content-layouts.json`\n- 改 JSON 即可，HTML 薄壳不变"
+    }
+  ]
+}

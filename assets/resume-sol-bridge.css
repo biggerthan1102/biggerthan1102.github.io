@@ -1,0 +1,490 @@
+/* 简历 v1：Demo 克隆薄桥 — 本站补丁（不引入 site.css） */
+
+.page-resume--solosuter-v1 #header .container,
+.page-resume--solosuter-ref #header .container {
+  gap: 0.75rem 1rem;
+}
+
+.page-resume--solosuter-v1 #header .setting,
+.page-resume--solosuter-ref #header .setting {
+  margin-left: auto;
+}
+
+.page-resume--solosuter-v1 .sol-ref-link,
+.page-resume--solosuter-ref .sol-ref-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dark);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.page-resume--solosuter-v1 .sol-ref-link:hover,
+.page-resume--solosuter-ref .sol-ref-link:hover {
+  color: var(--primary);
+}
+
+/* 关于区双栏：中文文案较长时不侵占左侧事实栏 */
+@media (min-width: 992px) {
+  .page-resume--solosuter-v1 #about > .container > .row,
+  .page-resume--solosuter-v1 #about .about-block > .row {
+    align-items: flex-start;
+  }
+
+  .page-resume--solosuter-v1 #about .about-info {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    min-width: 0;
+  }
+
+  .page-resume--solosuter-v1 #about .about-content {
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+    min-width: 0;
+  }
+
+  .page-resume--solosuter-v1 #about .experience {
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+    min-width: 0;
+  }
+
+  .page-resume--solosuter-v1 #about .skill {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    min-width: 0;
+  }
+}
+
+.page-resume--solosuter-v1 #about .about-content,
+.page-resume--solosuter-v1 #about .experience,
+.page-resume--solosuter-v1 #about .skill {
+  overflow-wrap: anywhere;
+}
+
+.page-resume--solosuter-v1 #about .about-info__text {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.page-resume--solosuter-v1 .hero-cover__image,
+.page-resume--solosuter-v1 .contact-cover__image {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.page-resume--solosuter-v1 .sol-copy-hint,
+.page-resume--solosuter-v1 .contact-copy-hint {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.page-resume--solosuter-v1 .lang {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* 本地 dev 角标别挡 demo 滚动钮 */
+.page-resume--solosuter-v1 .dev-build-badge {
+  z-index: 9990;
+}
+
+/* 去掉首屏细线 loader */
+.page-resume--solosuter-v1 #loader,
+.page-resume--solosuter-ref #loader {
+  display: none !important;
+}
+
+.page-resume--solosuter-v1 body,
+.page-resume--solosuter-v1 {
+  /* scripts 仍会加 loaded */
+}
+
+.page-resume--solosuter-v1 .sol-brand-text {
+  font-family: var(--heading-font-family, "Playfair Display", serif);
+  font-weight: 900;
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+
+/* 侧栏 chrome：与 site.css :root 中 --chrome-glass-* / --chrome-nav-* 保持同值 */
+.page-resume--solosuter-v1 {
+  --chrome-glass-bg: color-mix(in srgb, var(--primary) 58%, transparent);
+  --chrome-glass-blur: blur(22px) saturate(155%);
+  --chrome-glass-border: rgba(255, 255, 255, 0.22);
+  --chrome-nav-link: rgba(255, 255, 255, 0.78);
+  --chrome-nav-link-hover: #fff;
+  --chrome-nav-link-active: #fff;
+  --chrome-nav-link-active-weight: 600;
+  --nav-underline: #ff7a62;
+  /* 与 Demo --sidebar-width:280px、left:32px、#main margin-left:312px 对齐 */
+  --sol-sidebar-width: var(--sidebar-width, 280px);
+  --sol-sidebar-inset: 32px;
+}
+
+.page-resume--solosuter-v1 #sidebar {
+  background: var(--chrome-glass-bg) !important;
+  backdrop-filter: var(--chrome-glass-blur);
+  -webkit-backdrop-filter: var(--chrome-glass-blur);
+  border: 0.5px solid var(--chrome-glass-border);
+  box-shadow: var(--shadow-sm, 0 8px 28px rgba(var(--dark-rgb), 0.1));
+  color: #fff;
+  --link-color: var(--chrome-nav-link);
+  --link-hover-color: var(--chrome-nav-link-hover);
+  --body-color: #fff;
+}
+
+.page-resume--solosuter-v1 #sidebar .sidebar-body,
+.page-resume--solosuter-v1 #sidebar .navbar {
+  text-align: right;
+  width: 100%;
+}
+
+.page-resume--solosuter-v1 #sidebar .sidebar-header a,
+.page-resume--solosuter-v1 #sidebar_close {
+  color: #fff;
+}
+
+.page-resume--solosuter-v1 .sol-sidebar-header--minimal {
+  justify-content: flex-end;
+  padding-bottom: 0;
+  min-height: 0;
+}
+
+.page-resume--solosuter-v1 #sidebar .sidebar-body {
+  padding-top: 0.25rem;
+}
+
+.page-resume--solosuter-v1 #sidebar .navbar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  align-items: flex-end;
+}
+
+.page-resume--solosuter-v1 #sidebar .navbar ul li:not(:first-child) {
+  margin-top: 0;
+}
+
+.page-resume--solosuter-v1 #sidebar .navbar a {
+  color: var(--chrome-nav-link) !important;
+  font-size: 1rem;
+  opacity: 1;
+  display: block;
+  padding: 0.38rem 0.5rem 0.34rem;
+  margin: 0 0.2rem;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  text-align: right;
+}
+
+/* 宽屏：浮岛至少约 60% 视口高，菜单块垂直居中；内容过高时仍受 max-height 限制 */
+@media (min-width: 1320px) {
+  .page-resume--solosuter-v1 #sidebar {
+    width: var(--sol-sidebar-width) !important;
+    top: 50%;
+    left: var(--sol-sidebar-inset);
+    bottom: auto;
+    right: auto;
+    height: auto;
+    min-height: 60vh;
+    min-height: 60dvh;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    transform: translateY(-50%);
+    padding: 1.35rem 0.75rem 1.45rem !important;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .page-resume--solosuter-v1 #sidebar_close {
+    display: none;
+  }
+
+  .page-resume--solosuter-v1 .sol-sidebar-header--minimal {
+    display: none;
+  }
+
+  .page-resume--solosuter-v1 #sidebar .sidebar-body {
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    width: 100%;
+  }
+
+  .page-resume--solosuter-v1 #main {
+    margin-left: calc(var(--sol-sidebar-width) + var(--sol-sidebar-inset)) !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .page-resume--solosuter-v1 #sidebar {
+    padding: 3.5rem 1rem 1.5rem !important;
+  }
+}
+
+.page-resume--solosuter-v1 #sidebar .navbar a:hover {
+  color: var(--chrome-nav-link-hover) !important;
+  background: transparent;
+}
+
+.page-resume--solosuter-v1 #sidebar .navbar a.is-active {
+  color: var(--chrome-nav-link-active) !important;
+  font-weight: var(--chrome-nav-link-active-weight);
+  background: transparent;
+  border-bottom-color: var(--nav-underline);
+}
+
+.page-resume--solosuter-v1 .cta__title--stacked {
+  line-height: 1.35;
+  align-self: flex-start;
+}
+
+.page-resume--solosuter-v1 .cta .cta__title {
+  margin-bottom: 0.35rem;
+}
+
+.page-resume--solosuter-v1 .sol-tools-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 580px) {
+  .page-resume--solosuter-v1 .sol-tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.page-resume--solosuter-v1 .sol-tool-card {
+  display: block;
+  padding: 1.1rem 1rem;
+  border-radius: var(--border-radius, 24px);
+  border: 1px solid rgba(var(--dark-rgb), 0.1);
+  background: rgba(var(--light-rgb), 0.6);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.page-resume--solosuter-v1 .sol-tool-card:hover {
+  background: rgba(var(--secondary-rgb), 0.15);
+}
+
+.page-resume--solosuter-v1 .sol-tool-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.page-resume--solosuter-v1 .sol-tool-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* 复制图标：与全站 index 一致 18×18 剪贴板 */
+.page-resume--solosuter-v1 .contact-copy-icon,
+.page-resume--solosuter-ref .contact-copy-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.page-resume--solosuter-v1 .contact-copy--sol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page-resume--solosuter-v1 .sol-about-mail-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--primary);
+}
+
+.page-resume--solosuter-v1 .sol-contact-primary-copy {
+  margin-top: 1rem;
+}
+
+/* 联系区：CTA + 表单同一 section */
+.page-resume--solosuter-v1 #contact.sol-contact-unified {
+  padding-bottom: 1.5rem;
+  --section-padding-bottom: 40px;
+}
+
+.page-resume--solosuter-v1 #contact.sol-contact-unified .container {
+  padding-bottom: 0;
+}
+
+/* CTA 区装饰：与 Demo dawn（shape--6）同槽位——container 内、cta 前、层在后 */
+.page-resume--solosuter-v1 #contact.sol-contact-unified .container {
+  overflow: visible;
+}
+
+/* 用 shape--6 槽位（top/right），勿加 shape--10——主题会把条纹钉在容器底部 */
+.page-resume--solosuter-v1 #contact.sol-contact-unified .container > .sol-cta-shape {
+  z-index: 0;
+  bottom: auto;
+  pointer-events: none;
+  color: #7de0e1;
+}
+
+.page-resume--solosuter-v1 .sol-contact-unified .cta {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.75rem;
+  overflow: visible;
+}
+
+/* 头像上拉并盖在 CTA 之上，露出头发（主题默认 -56px 不足） */
+.page-resume--solosuter-v1 .sol-contact-unified > .container > .row {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+.page-resume--solosuter-v1 .sol-contact-unified .contact-cover {
+  position: relative;
+  z-index: 4;
+  margin-top: -6.25rem;
+  padding-left: calc(0.5 * var(--gutter-x, 32px));
+  text-align: right;
+  overflow: visible;
+}
+
+.page-resume--solosuter-v1 .sol-contact-unified .contact-cover__image {
+  position: relative;
+  z-index: 4;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.page-resume--solosuter-v1 .sol-contact-unified .contact-cover .sol-scroll-top {
+  z-index: 6;
+  pointer-events: auto;
+}
+
+@media (max-width: 991px) {
+  .page-resume--solosuter-v1 .sol-contact-unified .contact-cover {
+    margin-top: -3.5rem;
+    text-align: center;
+    padding-left: 0;
+  }
+
+  .page-resume--solosuter-v1 .sol-contact-unified .contact-cover .contact-cover__image {
+    width: min(72%, 320px) !important;
+  }
+}
+
+.page-resume--solosuter-v1 #services .section__head {
+  margin-bottom: 1.25rem;
+}
+
+.page-resume--solosuter-v1 #services .section__head h2 {
+  margin-bottom: 0;
+}
+
+.page-resume--solosuter-v1 #featured {
+  padding-bottom: 4.75rem;
+}
+
+.page-resume--solosuter-v1 #other-works {
+  padding-top: 1.65rem;
+  margin-top: 1.35rem;
+}
+
+.page-resume--solosuter-v1 #tools-notes {
+  padding-top: 0;
+  margin-top: -2.65rem;
+  padding-bottom: 2.5rem;
+}
+
+.page-resume--solosuter-v1 #tools-notes .blog-head {
+  margin-bottom: 0.5rem;
+}
+
+.page-resume--solosuter-v1 #contact.sol-contact-unified {
+  padding-top: 3.75rem;
+  overflow: visible;
+}
+
+.page-resume--solosuter-v1 #contact.sol-contact-unified .row {
+  margin-top: 0;
+}
+
+.page-resume--solosuter-v1 .contact-cover .shape--10 {
+  display: none !important;
+}
+
+.page-resume--solosuter-v1 .sol-contact-unified__copy {
+  margin: 1rem 0 2rem;
+  max-width: 36rem;
+}
+
+.page-resume--solosuter-v1 .sol-contact-unified .cta__content p {
+  margin-bottom: 0;
+}
+
+/* 联系拱形图右下角回顶（与 Demo scroll-top 一致） */
+.page-resume--solosuter-v1 .sol-contact-cover {
+  padding-bottom: 0.35rem;
+}
+
+.page-resume--solosuter-v1 .contact-cover .sol-scroll-top {
+  position: absolute;
+  right: 0;
+  bottom: 0.5rem;
+  z-index: 5;
+  width: 100px;
+  height: 100px;
+  padding: 8px;
+}
+
+@media (min-width: 768px) {
+  .page-resume--solosuter-v1 .contact-cover .sol-scroll-top {
+    width: 120px;
+    height: 120px;
+    padding: 14px;
+    bottom: 0.6rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-resume--solosuter-v1 .contact-cover .sol-scroll-top {
+    width: 144px;
+    height: 144px;
+    bottom: 0.7rem;
+  }
+}
+
+.page-resume--solosuter-v1 .card__read-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  background: rgba(var(--primary-rgb), 0.08);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* 首页单页锚点：原生 hash 跳转时避免顶在视口边 */
+.page-resume--solosuter-v1 #intro,
+.page-resume--solosuter-v1 #about,
+.page-resume--solosuter-v1 #services,
+.page-resume--solosuter-v1 #featured,
+.page-resume--solosuter-v1 #other-works,
+.page-resume--solosuter-v1 #tools-notes,
+.page-resume--solosuter-v1 #contact {
+  scroll-margin-top: 1.25rem;
+}

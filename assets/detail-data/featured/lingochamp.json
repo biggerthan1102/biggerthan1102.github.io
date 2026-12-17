@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "kind": "featured",
+  "slug": "lingochamp",
+  "layoutRef": "../assets/detail-layouts/featured/lingochamp.json",
+  "meta": {
+    "title": "海外英语学习 · 语聊与订阅",
+    "summary": "面向多国的口语与配音课产品，叠加高级订阅与学习计划，将免费内容与付费闭环整合在同一客户端。",
+    "cover": "../assets/detail-media/lingochamp/wx-983ce367-02.jpg",
+    "tags": ["英语学习", "语聊", "出海", "订阅"]
+  },
+  "sections": [
+    {
+      "id": "product",
+      "title": "产品概览",
+      "body": "这是一款面向海外市场的英语学习客户端，服务多个国家的用户。基础层包含免费口语课、配音练习与社区化口语互动；高阶层以订阅课程提供系统训练。\n\n与纯题库型产品不同，它强调「在真实对话语境里练口语」：短轮次练习、房间化语聊、以及可回放的课程片段并存，方便不同年龄段与不同设备条件的用户切换学习方式。"
+    },
+    {
+      "id": "learning-loop",
+      "title": "学习计划与内容闭环",
+      "body": "后期版本引入「学习计划」，把口语、配音、订阅课与复习任务收拢为一条时间轴。公开设计稿将高级订阅描述为闭环中的核心权益：用户不再在多个 tab 之间自行拼凑，而是按阶段推进。\n\n改版前部分页面信息较分散；闭环化之后，目录、权益提示与进度呈现需要同一套视觉语言，避免免费态与付费态割裂。",
+      "media": [
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-00.png",
+          "alt": "改版前界面示意",
+          "caption": "改版前"
+        },
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-01.png",
+          "alt": "改版前对照示意",
+          "caption": "信息结构"
+        }
+      ]
+    },
+    {
+      "id": "pay-visual",
+      "title": "出海付费视觉",
+      "body": "设计团队撰写的策略稿讨论「尊贵感」在海外的差异：并非简单套用黑金，而是要匹配当地文化对高级订阅的认知，同时与权益页、学习计划页的组件一致。\n\n稿内步骤图展示从探索方向到订阅页定稿的过程，包括组件层级、配色与权益文案的收敛；客户端需要在多语言与多币种环境下保持同一信息架构。",
+      "media": [
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-04.png",
+          "alt": "视觉方向稿",
+          "caption": "方向稿"
+        },
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-06.jpg",
+          "alt": "订阅页定稿示意",
+          "caption": "订阅页"
+        }
+      ]
+    },
+    {
+      "id": "screens",
+      "title": "界面定稿摘录",
+      "body": "下列均匀网格图为稿内定稿与细节页，覆盖学习计划、权益提示与主流程节点，便于对照前文策略稿中的组件与层级。",
+      "media": [
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-05.png",
+          "alt": "组件与层级",
+          "caption": "组件"
+        },
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-07.png",
+          "alt": "权益态界面",
+          "caption": "权益"
+        },
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-08.png",
+          "alt": "学习计划相关界面",
+          "caption": "学习计划"
+        },
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-09.png",
+          "alt": "定稿总览",
+          "caption": "定稿"
+        },
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-03.png",
+          "alt": "视觉探索稿",
+          "caption": "探索"
+        },
+        {
+          "src": "../assets/detail-media/lingochamp/wx-983ce367-02.jpg",
+          "alt": "主流程截图",
+          "caption": "主流程"
+        }
+      ]
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "如何给老外打造高级感——出海APP的付费视觉策略",
+      "href": "https://mp.weixin.qq.com/s?search_click_id=9013471693876016925-1797696638899-1123691560&__biz=MzA3MTAzMzkyNg==&mid=2651228014&idx=1&sn=983ce3674e1cfd48f578ff76d4e7ef4a&chksm=857da0d2586bdacea53b0f12101487e3c9e175144fb5abf434b55fce08b87cad104704c66823&scene=7&subscene=10000&clicktime=1797696665&enterid=1797696665&sessionid=0&ascene=65&fasttmpl_type=0&fasttmpl_fullversion=8569899-zh_CN-zip&fasttmpl_flag=0&realreporttime=1797696665306&devicetype=android-37&version=28005135&nettype=WIFI&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQhX29XvFFQ1kZBgy7DLCBoRLZAQIE97dBBAEAAAAAAPfuERTHH8AAAAAOpnltbLcz9gKNyK89dVj0Y0FZGOZujF16fOBMAvl9nmFyWRzW0aVPqShJ2eRwjlxW57lFrlOBji5%2B1bEYFDWHebpYIzr7P5CYRb2uCcoJkjCWSBVRl65FyPtaHtfuBh4rPyJN162605dsyhVISCGB18XZAo4ESPWdwZcA3AgyHVs8ZkohLXrKsdt8OhCHuosRF2DMV9zzd580cHOmy8Bfv7z9rLHI4r8W4e%2FJReeVVBTdwz5dPzPNkXoJ59zc0dred7I%3D&pass_ticket=GXf4MWhk52GP2%2F5tjDsbjuajOmtTHepxSgv9T%2FhEvrNdwXoTC6%2BDX0nh67Pa7%2BNdEiPyTQe4EPcY9Oe%2B7nvNPA%3D%3D&wx_header=3"
+    },
+    {
+      "label": "App Store · 产品说明",
+      "href": "https://apps.apple.com/sa/app/lingochamp-ai-english-spanish/id1460991582"
+    }
+  ]
+}

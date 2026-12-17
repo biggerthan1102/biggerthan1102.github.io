@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="has-work-embed">
+<head>
+  <meta charset="utf-8" />
+  <script src="../assets/site-head.js"></script>
+  <script>
+    try {
+      if (sessionStorage.getItem("sitePageFx") === "1") {
+        document.documentElement.classList.add("page-is-entering");
+      }
+    } catch (_) {}
+  </script>
+  <style>
+    html { background: #dafffb; }
+    .site-stage { transition: opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1); }
+    html.page-is-entering .site-stage,
+    html.page-is-leaving .site-stage { opacity: 0; }
+    html.page-is-ready .site-stage { opacity: 1; }
+    html.has-work-embed.page-is-entering .site-stage,
+    html.has-work-embed.page-is-ready .site-stage {
+      opacity: 1;
+    }
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Instruments 内存排查：Notion 嵌入阅读（脱敏展示名）。" />
+  <meta name="theme-color" content="#dafffb" />
+  <title>Shawn · Instruments 内存排查</title>
+  <link rel="icon" href="/favicon.ico?v=20251219b" sizes="any" />
+  <link rel="icon" href="/assets/avatar-favicon-32.png?v=20251219b" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/avatar-apple-touch.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body class="page-work-embed">
+  <header class="topbar topbar-shell">
+    <div class="topbar-inner">
+      <a class="site-name page-fx" href="../index.html">
+        <img src="../assets/avatar.webp" width="28" height="28" alt="" />
+        Shawn
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="page-fx nav-link" href="../index.html">首页</a>
+        <a class="page-fx nav-link" href="../other.html">全部作品</a>
+        <a class="page-fx nav-link" href="../docs.html">工具</a>
+      </nav>
+    </div>
+  </header>
+  <div class="site-stage site-stage--embed">
+    <div class="embed-chrome">
+      <a class="embed-chrome__back page-fx" href="../other.html">全部作品</a>
+      <h1 class="embed-chrome__title">Instruments 内存排查</h1>
+      <a
+        class="embed-chrome__external"
+        href="https://forested-stitch-258.notion.site/Memory-Graph-ce7fd03aedd741738006eec76273ccf2?pvs=73"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Notion 打开</a>
+    </div>
+    <div class="work-embed-viewport">
+      <iframe
+        class="work-embed__frame"
+        title="Instruments 内存排查（Notion）"
+        data-embed-src="https://forested-stitch-258.notion.site/ebd//ce7fd03aedd741738006eec76273ccf2"
+        width="100%"
+        style="border: 0"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <details class="embed-help">
+      <summary>显示异常？</summary>
+      <p>正文在 Notion 内嵌展示；若空白或图片缺失，请用右上角「Notion 打开」。外链图片须<strong>上传到 Notion</strong>，勿用嵌入链接块。</p>
+    </details>
+  </div>
+  <script>
+    (function () {
+      var frame = document.querySelector(".work-embed__frame");
+      if (!frame) return;
+      var url = frame.getAttribute("data-embed-src");
+      if (!url) return;
+      var mounted = false;
+      function mount() {
+        if (mounted) return;
+        mounted = true;
+        frame.setAttribute("src", url);
+      }
+      var root = document.documentElement;
+      if (
+        root.classList.contains("page-is-ready") ||
+        !root.classList.contains("page-is-entering")
+      ) {
+        mount();
+        return;
+      }
+      var observer = new MutationObserver(function () {
+        if (root.classList.contains("page-is-ready")) {
+          observer.disconnect();
+          mount();
+        }
+      });
+      observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+      window.setTimeout(mount, 700);
+    })();
+  </script>
+  <script src="../assets/page-fx-enter.js"></script>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

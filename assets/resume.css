@@ -1,0 +1,1107 @@
+/* Solosuter #14414 · 仅 resume.html · 薄荷浅色 + Playfair / Work Sans */
+
+.page-resume--portfolio {
+  --rs-bg: #dafffb;
+  --rs-bg-alt: #c8f5ef;
+  --rs-ink: #176b87;
+  --rs-heading: #04364a;
+  --rs-muted: rgba(23, 107, 135, 0.72);
+  --rs-line: rgba(23, 107, 135, 0.18);
+  --rs-btn: #176b87;
+  --rs-btn-ink: #fff;
+  --rs-sun: #f4c430;
+  --rs-spark: #e85d5d;
+  --rs-arch: #0d4a5c;
+  --accent: var(--rs-btn);
+  font-family: "Work Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: var(--rs-ink);
+  background: var(--rs-bg);
+}
+
+.page-resume--portfolio .sol-serif,
+.page-resume--portfolio .sol-h2,
+.page-resume--portfolio .sol-h3,
+.page-resume--portfolio .sol-banner__title,
+.page-resume--portfolio .sol-btn {
+  font-family: "Playfair Display", Georgia, "Songti SC", serif;
+}
+
+/* —— 无全站顶栏：左侧 Solosuter 侧栏 —— */
+.page-resume--portfolio .topbar-shell {
+  display: none;
+}
+
+.page-resume--portfolio .sol-layout {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-resume--portfolio .sol-stage {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .page-resume--portfolio .sol-layout {
+    grid-template-columns: minmax(13.5rem, 16.5rem) minmax(0, 1fr);
+  }
+}
+
+.page-resume--portfolio .sol-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 120;
+  width: min(18rem, 88vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.15rem 1.5rem;
+  background: #f0fffc;
+  border-right: 1px solid var(--rs-line);
+  transform: translate3d(-105%, 0, 0);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  overflow-y: auto;
+}
+
+.page-resume--portfolio.sol-sidebar-open .sol-sidebar {
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .page-resume--portfolio .sol-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: none;
+  }
+}
+
+.page-resume--portfolio .sol-sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.page-resume--portfolio .sol-sidebar__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--rs-heading);
+  text-decoration: none;
+}
+
+.page-resume--portfolio .sol-sidebar__logo img {
+  border-radius: 50%;
+}
+
+.page-resume--portfolio .sol-sidebar__close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(23, 107, 135, 0.1);
+  color: var(--rs-heading);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .page-resume--portfolio .sol-sidebar__close {
+    display: none;
+  }
+}
+
+.page-resume--portfolio .sol-sidebar__site {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  padding: 0.65rem 0 0.85rem;
+  border-bottom: 1px solid var(--rs-line);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.page-resume--portfolio .sol-sidebar__site a {
+  color: var(--rs-muted);
+  text-decoration: none;
+}
+
+.page-resume--portfolio .sol-sidebar__site a:hover {
+  color: var(--rs-btn);
+}
+
+.page-resume--portfolio .sol-sidebar__nav {
+  flex: 1;
+  padding-top: 0.75rem;
+}
+
+.page-resume--portfolio .sol-sidebar__nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-resume--portfolio .sol-sidebar__link {
+  display: block;
+  padding: 0.42rem 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--rs-muted);
+  text-decoration: none;
+  transition: color 0.15s, padding-left 0.2s;
+}
+
+.page-resume--portfolio .sol-sidebar__link:hover,
+.page-resume--portfolio .sol-sidebar__link.is-active {
+  color: var(--rs-heading);
+  padding-left: 0.35rem;
+}
+
+.page-resume--portfolio .sol-sidebar__copy {
+  margin: auto 0 0;
+  padding-top: 1rem;
+  font-size: 0.68rem;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-menu-open {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 110;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-content: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--rs-btn);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(23, 107, 135, 0.28);
+}
+
+.page-resume--portfolio .sol-menu-open span {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: #fff;
+  border-radius: 1px;
+}
+
+@media (min-width: 1024px) {
+  .page-resume--portfolio .sol-menu-open {
+    display: none;
+  }
+}
+
+.page-resume--portfolio .main {
+  padding-top: 0;
+}
+
+.page-resume--portfolio .main--resume {
+  gap: 0;
+  padding-bottom: 0;
+}
+
+.page-resume--portfolio .sol-page {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.page-resume--portfolio .sol-container {
+  width: min(100%, 71rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 4vw, 2.25rem);
+}
+
+/* —— Banner —— */
+.page-resume--portfolio .sol-banner {
+  position: relative;
+  padding: clamp(2rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 5rem);
+  overflow: clip;
+}
+
+.page-resume--portfolio .sol-banner__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .page-resume--portfolio .sol-banner__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 22rem);
+    gap: 2rem 3.5rem;
+  }
+}
+
+.page-resume--portfolio .sol-banner__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  line-height: 1.08;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-banner__line {
+  font-size: clamp(1.85rem, 4.5vw, 3rem);
+  font-weight: 700;
+}
+
+.page-resume--portfolio .sol-banner__name {
+  font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.page-resume--portfolio .sol-banner__line--role {
+  font-size: clamp(1.5rem, 3.8vw, 2.35rem);
+}
+
+.page-resume--portfolio .sol-banner__line--muted {
+  font-size: clamp(1.5rem, 3.8vw, 2.35rem);
+  color: rgba(4, 54, 74, 0.28);
+  font-weight: 700;
+}
+
+.page-resume--portfolio .sol-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.page-resume--portfolio .sol-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem 0.65rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--rs-btn-ink);
+  background: var(--rs-btn);
+  border: none;
+  border-radius: 0.55rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-resume--portfolio .sol-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(23, 107, 135, 0.25);
+}
+
+.page-resume--portfolio .sol-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-resume--portfolio .sol-btn--block {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+.page-resume--portfolio .sol-btn--ghost {
+  background: transparent;
+  color: var(--rs-btn);
+  box-shadow: inset 0 0 0 1.5px var(--rs-line);
+}
+
+.page-resume--portfolio .sol-btn__icon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.95rem;
+}
+
+.page-resume--portfolio .sol-btn--ghost .sol-btn__icon {
+  background: rgba(23, 107, 135, 0.1);
+}
+
+.page-resume--portfolio .sol-link-arrow {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--rs-heading);
+  text-decoration: none;
+}
+
+.page-resume--portfolio .sol-link-arrow:hover {
+  color: var(--rs-btn);
+}
+
+.page-resume--portfolio .sol-banner__visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 18rem);
+}
+
+.page-resume--portfolio .sol-sunburst {
+  position: absolute;
+  z-index: 0;
+  left: -0.5rem;
+  top: 0.5rem;
+  color: var(--rs-sun);
+  animation: sol-sun-spin 10s linear infinite;
+}
+
+@keyframes sol-sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page-resume--portfolio .sol-arch {
+  position: relative;
+  z-index: 1;
+  padding: 0.45rem;
+  border-radius: 999px 999px 2rem 2rem;
+  background: linear-gradient(180deg, #1a8a9e 0%, var(--rs-arch) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.35);
+}
+
+.page-resume--portfolio .sol-arch img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 999px 999px 1.65rem 1.65rem;
+}
+
+.page-resume--portfolio .sol-scroll-badge {
+  position: absolute;
+  right: -0.25rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: var(--rs-heading);
+  background: #b8f0e8;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--rs-bg);
+}
+
+.page-resume--portfolio .sol-scroll-badge__ring {
+  position: absolute;
+  inset: 0;
+  font-size: 0.42rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: sol-ring-spin 14s linear infinite;
+}
+
+@keyframes sol-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page-resume--portfolio .sol-scroll-badge__arrow {
+  position: relative;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.page-resume--portfolio .sol-spark {
+  position: absolute;
+  color: var(--rs-spark);
+  font-size: 1.25rem;
+  pointer-events: none;
+  animation: sol-spark-float 4s ease-in-out infinite;
+}
+
+.page-resume--portfolio .sol-spark--1 {
+  left: 15%;
+  bottom: 12%;
+}
+
+.page-resume--portfolio .sol-spark--2 {
+  right: 8%;
+  bottom: 40%;
+  font-size: 0.95rem;
+  animation-delay: -1.2s;
+}
+
+@keyframes sol-spark-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* —— Section 通用 —— */
+.page-resume--portfolio .sol-section {
+  position: relative;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  scroll-margin-top: 1rem;
+}
+
+.page-resume--portfolio #sol-top {
+  scroll-margin-top: 0;
+}
+
+.page-resume--portfolio .sol-section--alt {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.page-resume--portfolio .sol-section--services {
+  padding-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.page-resume--portfolio .sol-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+  font-weight: 700;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-lead {
+  margin: 0.85rem 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-body {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-body--tight {
+  margin-bottom: 1rem;
+}
+
+.page-resume--portfolio .sol-body--center {
+  max-width: 36rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.page-resume--portfolio .sol-section-head {
+  margin-bottom: 2rem;
+}
+
+.page-resume--portfolio .sol-section-head--center {
+  text-align: center;
+  max-width: 40rem;
+  margin-inline: auto;
+  margin-bottom: 2.5rem;
+}
+
+.page-resume--portfolio .sol-section-head--center .sol-body {
+  margin-top: 0.75rem;
+}
+
+/* —— About 复合栅格（对齐模板） —— */
+.page-resume--portfolio .sol-about {
+  display: grid;
+  gap: 2rem 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .page-resume--portfolio .sol-about {
+    grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+
+  .page-resume--portfolio .sol-about-info {
+    grid-row: 1 / span 2;
+  }
+
+  .page-resume--portfolio .sol-about-block {
+    grid-column: 2;
+  }
+}
+
+.page-resume--portfolio .sol-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-resume--portfolio .sol-facts__item {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rs-line);
+}
+
+.page-resume--portfolio .sol-facts__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-facts__value {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--rs-heading);
+  word-break: break-word;
+}
+
+.page-resume--portfolio .contact-copy-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--rs-muted);
+  min-height: 1rem;
+}
+
+.page-resume--portfolio .sol-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.75rem;
+  margin: 1.75rem 0 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--rs-line);
+}
+
+@media (min-width: 640px) {
+  .page-resume--portfolio .sol-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.page-resume--portfolio .sol-stats__num {
+  display: block;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--rs-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-resume--portfolio .sol-stats__label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-about-block {
+  display: grid;
+  gap: 2rem 2.5rem;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .page-resume--portfolio .sol-about-block {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+  }
+}
+
+.page-resume--portfolio .sol-exp-track {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  margin: 0 -0.25rem;
+  padding-bottom: 0.35rem;
+}
+
+.page-resume--portfolio .sol-exp-card {
+  flex: 0 0 min(78%, 16rem);
+  scroll-snap-align: start;
+  padding: 1.1rem 1.15rem 1.15rem 0;
+  border-top: 2px solid var(--rs-line);
+  margin-right: 1.25rem;
+}
+
+.page-resume--portfolio .sol-exp-card__date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-exp-card__title {
+  margin: 0.45rem 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-exp-card__co {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-skill__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-skill__pct {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--rs-btn);
+  color: #fff;
+}
+
+.page-resume--portfolio .sol-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.page-resume--portfolio .skill-meter__track {
+  height: 0.42rem;
+  margin-top: 0.45rem;
+  background: rgba(23, 107, 135, 0.15);
+  border-radius: 999px;
+}
+
+.page-resume--portfolio .skill-meter__fill {
+  background: var(--rs-btn);
+  border-radius: 999px;
+}
+
+.page-resume--portfolio.sol-intro-run .skill-meter__fill,
+.page-resume--portfolio.resume-intro-run .skill-meter__fill {
+  width: 0 !important;
+}
+
+.page-resume--portfolio.sol-intro-done .skill-meter__fill,
+.page-resume--portfolio.resume-intro-done .skill-meter__fill {
+  width: var(--meter-w);
+  transition: width 1s cubic-bezier(0.32, 0.72, 0, 1) 0.35s;
+}
+
+/* —— Services 编号行 —— */
+.page-resume--portfolio .sol-shape--services {
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(23, 107, 135, 0.12) 5px,
+    rgba(23, 107, 135, 0.12) 10px
+  );
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  pointer-events: none;
+}
+
+.page-resume--portfolio .sol-service-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-resume--portfolio .sol-service {
+  display: grid;
+  gap: 0.75rem 1.25rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rs-line);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .page-resume--portfolio .sol-service {
+    grid-template-columns: 3.5rem minmax(10rem, 14rem) minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+  }
+}
+
+.page-resume--portfolio .sol-service__num {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgba(23, 107, 135, 0.35);
+}
+
+.page-resume--portfolio .sol-service__count {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-service__title {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-service__text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-service__text p {
+  margin: 0 0 0.5rem;
+}
+
+.page-resume--portfolio .sol-inline-link a {
+  font-weight: 600;
+  color: var(--rs-btn);
+  text-decoration: none;
+}
+
+.page-resume--portfolio .sol-inline-link a:hover {
+  text-decoration: underline;
+}
+
+/* —— Portfolio —— */
+.page-resume--portfolio .sol-portfolio-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.page-resume--portfolio .sol-portfolio-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  .page-resume--portfolio .sol-portfolio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.page-resume--portfolio .sol-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+
+.page-resume--portfolio .sol-card:hover {
+  transform: translateY(-4px);
+}
+
+.page-resume--portfolio .sol-card__cover {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--rs-bg-alt);
+  aspect-ratio: 4 / 3;
+}
+
+.page-resume--portfolio .sol-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.page-resume--portfolio .sol-card:hover .sol-card__cover img {
+  transform: scale(1.04);
+}
+
+.page-resume--portfolio .sol-card__tag {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rs-heading);
+}
+
+/* —— Testimonials —— */
+.page-resume--portfolio .sol-testimonials {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .page-resume--portfolio .sol-testimonials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.page-resume--portfolio .sol-quote {
+  margin: 0;
+  padding: 1.35rem 1.25rem;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 0.85rem;
+  border: 1px solid var(--rs-line);
+}
+
+.page-resume--portfolio .sol-quote p {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-quote footer {
+  font-size: 0.82rem;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-quote footer span {
+  color: var(--rs-muted);
+  font-weight: 400;
+}
+
+/* —— CTA —— */
+.page-resume--portfolio .sol-section--cta {
+  background: var(--rs-bg-alt);
+  text-align: center;
+}
+
+.page-resume--portfolio .sol-cta .sol-body {
+  margin-top: 0.75rem;
+}
+
+.page-resume--portfolio .sol-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+/* —— Blog —— */
+.page-resume--portfolio .sol-blog-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .page-resume--portfolio .sol-blog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.page-resume--portfolio .sol-blog-card {
+  display: block;
+  padding: 1.25rem 1.15rem;
+  text-decoration: none;
+  border: 1px solid var(--rs-line);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.35);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.page-resume--portfolio .sol-blog-card:hover {
+  border-color: var(--rs-btn);
+  transform: translateY(-2px);
+}
+
+.page-resume--portfolio .sol-blog-card__date {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-blog-card__title {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rs-heading);
+  line-height: 1.4;
+}
+
+/* —— Contact —— */
+.page-resume--portfolio .sol-contact {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .page-resume--portfolio .sol-contact {
+    grid-template-columns: minmax(0, 1.1fr) minmax(14rem, 18rem);
+    align-items: start;
+  }
+}
+
+.page-resume--portfolio .sol-field {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.page-resume--portfolio .sol-field span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--rs-heading);
+}
+
+.page-resume--portfolio .sol-field input,
+.page-resume--portfolio .sol-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--rs-heading);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--rs-line);
+  border-radius: 0.45rem;
+}
+
+.page-resume--portfolio .sol-touch-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-resume--portfolio .sol-touch-list li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rs-line);
+  font-size: 0.88rem;
+}
+
+.page-resume--portfolio .sol-touch-list span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--rs-muted);
+}
+
+.page-resume--portfolio .sol-touch-list strong {
+  color: var(--rs-heading);
+}
+
+/* —— 首屏入场（替代整页 resume-converge） —— */
+@keyframes sol-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-resume--portfolio .resume-converge,
+.page-resume--portfolio .resume-appear {
+  animation: none !important;
+}
+
+.page-resume--portfolio .sol-intro-item {
+  opacity: 0;
+}
+
+.page-resume--portfolio.sol-intro-run .sol-intro-item {
+  animation: sol-fade-up 0.88s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.page-resume--portfolio.sol-intro-run .sol-intro-item--delay-1 {
+  animation-delay: 0.14s;
+}
+
+.page-resume--portfolio.sol-intro-run .sol-intro-item--delay-2 {
+  animation-delay: 0.32s;
+}
+
+.page-resume--portfolio.sol-intro-done .sol-intro-item {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* —— 区块滚入 —— */
+.page-resume--portfolio .rs-reveal,
+.page-resume--portfolio .sol-reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.8s cubic-bezier(0.32, 0.72, 0, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.page-resume--portfolio .rs-reveal.is-inview,
+.page-resume--portfolio .sol-reveal.is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-resume--portfolio .sol-sunburst,
+  .page-resume--portfolio .sol-scroll-badge__ring,
+  .page-resume--portfolio .sol-spark {
+    animation: none !important;
+  }
+
+  .page-resume--portfolio .rs-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .page-resume--portfolio .sol-card:hover,
+  .page-resume--portfolio .sol-card:hover .sol-card__cover img {
+    transform: none;
+  }
+
+  .page-resume--portfolio.sol-intro-run .skill-meter__fill,
+  .page-resume--portfolio.resume-intro-run .skill-meter__fill {
+    width: var(--meter-w) !important;
+  }
+
+  .page-resume--portfolio .sol-intro-item {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "notes",
+  "slug": "github-pages-bootstrap",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "what",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "workflow",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "sectionJoin": "rule",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "diagram",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "zigzag-lr",
+      "sectionJoin": "figure-attach",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "local",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "side-69-31",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "whatnot",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "sectionJoin": "spacer-lg",
+      "sectionGlue": "article"
+    }
+  ]
+}

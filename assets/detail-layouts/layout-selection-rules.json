@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "description": "详情图廊与图文版式的选用指南。renderer 只读 layout 实例里的显式字段，不会随机掷模板。",
+  "notRandom": "每段版式由 detail-layouts/{kind}/{slug}.json 写明 mediaLayout、mediaStack 或 contentLayout；本文件供产品/设计/Agent 选题与 UAT 对照。",
+  "ownership": {
+    "product": "枚举语义、段叙事、mediaStack 编排意图、sectionJoin/glue、layoutRationale（可选）",
+    "design": "视觉 token：间距、圆角、断点、动效与 prefers-reduced-motion 降级（detail-templates.css）",
+    "dev": "登记文件 + renderer 解析；新 block 先写入 media-blocks.json 与 CSS"
+  },
+  "heroCover": {
+    "omitWhenHeightOverWidthGt": 1.12,
+    "renderer": "竖长封面自动降为 hero-minimal（不在首屏铺头图）",
+    "layoutHeader": "hero-cover / hero-split 仅用于横图或方形封面"
+  },
+  "uniformPortraitScreens": {
+    "description": "同段多张同尺寸手机截屏",
+    "prefer": ["gallery-grid"],
+    "avoid": ["stack-90", "stack"],
+    "sectionField": "mediaNativeUniform: true | per-figure | block nativeUniform:auto",
+    "perFigure": "横竖混排 grid 用 per-figure：格宽撑满、按单图比例定高"
+    "viewer": "点击 detail-viewer：格位→视口正中；格内 cover 撑满比例框"
+  },
+  "decisionOrder": [
+    "段间：layout.sectionFlow + 每段 sectionJoin",
+    "段内叙事：sectionGlue + titleVariant / bodyVariant",
+    "正文与图关系：contentLayout（无混排则用 default：标题→正文→图）",
+    "图廊：单块 mediaLayout，或多块 mediaStack[]；也可用 composite 预设 block id",
+    "在 sectionsLayout 写 layoutRationale 一句，便于验收"
+  ],
+  "whenUse": {
+    "mediaLayout": "同一段只有一种图廊节奏、图量固定（如四宫格、单图）",
+    "mediaStack": "同一段要先主图宫格再错位/滚带等第二节奏；按数组顺序切分 section.media[]",
+    "compositeBlock": "多页复用的固定组合（如 mosaic+zigzag）；等价于 mediaStack 但封装在 media-blocks.json",
+    "contentLayout": "正文与图在同一视觉区并排或叠底（split/stack/figure-backdrop）",
+    "marquee-rows-cols": "Logo 墙、标签带、氛围带；代表项目正文长图廊优先 masonry/grid，少用横滑"
+  },
+  "rules": [
+    {
+      "id": "single-hero-shot",
+      "imageCount": "1",
+      "intent": "强调一屏产品截图或封面",
+      "prefer": ["single", "single-inset", "center-70", "panorama", "device-stack"],
+      "avoid": ["marquee-rows", "gallery-grid"]
+    },
+    {
+      "id": "two-compare",
+      "imageCount": "2",
+      "intent": "对比、前后、双端",
+      "prefer": ["pair", "zigzag-lr", "zigzag-rl", "side-69-31", "device-stack", "stack-overlap"]
+    },
+    {
+      "id": "uniform-portrait-grid",
+      "imageCount": "2+",
+      "intent": "同尺寸竖屏截屏并列扫读",
+      "prefer": ["gallery-grid"],
+      "set": { "mediaNativeUniform": true },
+      "avoid": ["stack-90", "stack", "pair"]
+    },
+    {
+      "id": "three-bento",
+      "imageCount": "3",
+      "intent": "三模块并列或 2+1 宽底",
+      "prefer": ["grid-3", "bento-2-1"],
+      "avoid": ["stack-90"]
+    },
+    {
+      "id": "four-grid",
+      "imageCount": "4",
+      "intent": "步骤、四能力",
+      "prefer": ["grid-2x2", "grid-3-plus-1", "mosaic-feature-left", "zigzag-stack-3"]
+    },
+    {
+      "id": "many-module-shots",
+      "imageCount": "5+",
+      "intent": "首页模块、能力货架、稿内多屏",
+      "prefer": ["gallery-grid", "masonry-3-col", "mosaic-feature-left", "grid-3-bento", "mediaStack"]
+    },
+    {
+      "id": "mosaic-then-accent",
+      "imageCount": "7+",
+      "intent": "主拼贴 + 补充双图或滚带",
+      "prefer": ["mediaStack", "combo-mosaic-zigzag", "combo-mosaic-marquee", "combo-zigzag-masonry"]
+    },
+    {
+      "id": "prose-with-figures",
+      "imageCount": "any",
+      "intent": "读起来像文章、图辅助",
+      "preferContentLayout": ["split-figure-left", "split-figure-right", "stack-figure-top"],
+      "preferMedia": ["single-inset", "pair", "zigzag-lr"]
+    },
+    {
+      "id": "atmospheric-lead",
+      "imageCount": "1",
+      "intent": "大图导语、活动头图",
+      "preferContentLayout": ["figure-backdrop"],
+      "preferMedia": ["single"]
+    },
+    {
+      "id": "logo-wall",
+      "imageCount": "6+",
+      "intent": "品牌/工具/标签展示",
+      "prefer": ["marquee-rows", "marquee-cols", "thumb-rail", "grid-equal"]
+    }
+  ],
+  "mediaStackShape": {
+    "count": "从当前 offset 起取几张图（必填）",
+    "layout": "media-blocks block id（必填）",
+    "gap": "可选 lg | md，段内子块间距（默认 md）"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "kind": "other",
+  "slug": "xiumi",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "background",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "entry",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "contentLayout": "split-figure-left",
+      "mediaLayout": "device-stack",
+      "sectionJoin": "rule",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "preview",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "mediaNativeUniform": true,
+      "sectionJoin": "figure-attach",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "compare",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "grid-3-plus-1",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "figure-focus"
+    },
+    {
+      "id": "import",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "zigzag-lr",
+      "sectionJoin": "rule",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "templates",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "stack-overlap",
+      "sectionJoin": "spacer-lg",
+      "sectionGlue": "figure-focus"
+    }
+  ]
+}

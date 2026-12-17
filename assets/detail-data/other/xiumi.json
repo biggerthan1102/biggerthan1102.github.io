@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "kind": "other",
+  "slug": "xiumi",
+  "layoutRef": "../assets/detail-layouts/other/xiumi.json",
+  "meta": {
+    "title": "Word → 秀米排版流水线",
+    "summary": "本地双端口工具：docx 套多模板 HTML、8766 预览对比、书签/推送导入秀米；图片走 sid 上传。",
+    "cover": "../assets/detail-media/xiumi/entry.png",
+    "tags": ["Python", "排版", "侧项"]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "title": "背景",
+      "body": "品牌与培训供稿多在 Word 完成，进入秀米后往往要重新搭版式、重新上传图片。官方没有面向个人的批量转换 API，实际发稿仍依赖编辑器能力与手动导入。\n\n该侧项把「解析 Word 结构 → 映射模板 JSON → 本地预览多套样式 → 确认后再进秀米」做成可重复流水线，并区分客户文章与仓库演示稿，避免运营误操作示例产物。"
+    },
+    {
+      "id": "entry",
+      "title": "Entry（8765）",
+      "body": "转化入口提供单文件 docx 选择与执行按钮：写入 `input/`、调用转换脚本、用进度弹窗展示步骤与错误；可配置本机 sid 以启用图片 CDN 上传。服务控制与预览打开在同一页完成，减少在终端与浏览器之间来回切换。",
+      "media": [
+        {
+          "src": "../assets/detail-media/xiumi/entry.png",
+          "alt": "Entry 转化页实拍",
+          "caption": "Entry"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/convert-modal.svg",
+          "alt": "转化进度弹窗示意",
+          "caption": "进度"
+        }
+      ]
+    },
+    {
+      "id": "preview",
+      "title": "Preview 列表（8766）",
+      "body": "预览站是 Hash SPA：客户文章列表不含 `示例_*` 演示目录；卡片展示样式 chip 与统计条，空状态引导回 Entry。顶栏提供演示稿入口、更多菜单（样式说明、书签、重新转化、仅重启 8766 等）。",
+      "media": [
+        {
+          "src": "../assets/detail-media/xiumi/preview-list.png",
+          "alt": "预览列表实拍",
+          "caption": "文章列表"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/push-bookmark.svg",
+          "alt": "导入路由说明",
+          "caption": "导入"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/themes-page.svg",
+          "alt": "样式说明页示意",
+          "caption": "#/themes"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "三列对比",
+      "body": "详情路由 `#/a/<文章>/<样式>`：左侧样式列表，右侧三列 iframe 并列对比同一套 Word 在不同模板下的 HTML 呈现。确认后可「推送到秀米」暂存，或在秀米编辑器内用书签从预览导入；也支持复制 HTML 供会员手动导入。",
+      "media": [
+        {
+          "src": "../assets/detail-media/xiumi/compare-three-col.svg",
+          "alt": "三列对比示意",
+          "caption": "对比视图"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/push-bookmark.svg",
+          "alt": "书签导入流程示意",
+          "caption": "导入流程"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/entry.png",
+          "alt": "回到 Entry 的入口",
+          "caption": "回到转化"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/compare-three-col.svg",
+          "alt": "宽屏对比占位",
+          "caption": "宽屏对比"
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "title": "导入与反馈",
+      "body": "推送与复制都有明确 Toast/横幅说明「还需在秀米页点击书签」。重新转化使用与 Entry 相同的进度弹窗，可展开日志与错误段，而不是只闪一条提示。",
+      "media": [
+        {
+          "src": "../assets/detail-media/xiumi/push-bookmark.svg",
+          "alt": "书签步骤",
+          "caption": "书签"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/convert-modal.svg",
+          "alt": "重建进度",
+          "caption": "重建"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "模板与图块",
+      "body": "样式定义在 `app/templates/*.json` 与 `decorations/styles/*.json`：按 Word 解析结果选择 slot（四宫格、左右错位、堆叠等），与 Pages 详情里的 `media-blocks.json` 同一产品思路——先登记块语义，再在实例页引用。",
+      "media": [
+        {
+          "src": "../assets/detail-media/xiumi/themes-page.svg",
+          "alt": "模板与 slot 示意",
+          "caption": "模板 JSON"
+        },
+        {
+          "src": "../assets/detail-media/xiumi/compare-three-col.svg",
+          "alt": "多模板并列",
+          "caption": "并行样式"
+        }
+      ]
+    }
+  ]
+}

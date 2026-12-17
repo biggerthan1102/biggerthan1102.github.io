@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "description": "段内图文混排：有正文且有图时，contentLayout 决定 DOM 顺序与栅格（mediaLayout 仍管多图块）。",
+  "layouts": {
+    "default": "标题下：正文 → 图廊（纵向）",
+    "split-figure-left": "左图右文（桌面并排）",
+    "split-figure-right": "右图左文",
+    "stack-figure-top": "上图下文",
+    "stack-figure-bottom": "上文下图",
+    "figure-backdrop": "图作背景，文案叠在渐变上（单图）"
+  }
+}

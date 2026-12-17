@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <script src="../assets/site-head.js"></script>
+  <script>
+    try {
+      if (sessionStorage.getItem("sitePageFx") === "1") {
+        document.documentElement.classList.add("page-is-entering");
+      }
+    } catch (_) {}
+  </script>
+  <style>
+    html { background: #dafffb; }
+    .site-stage { transition: opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1); }
+    html.page-is-entering .site-stage,
+    html.page-is-leaving .site-stage { opacity: 0; }
+    html.page-is-ready .site-stage { opacity: 1; }
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="chrome-cookie-export：按域名白名单从 macOS Chrome 导出 Cookie，供本地自动化读取（不含密码）。" />
+  <meta name="theme-color" content="#dafffb" />
+  <title>Shawn · chrome-cookie-export</title>
+  <link rel="icon" href="/favicon.ico?v=20251219b" sizes="any" />
+  <link rel="icon" href="/assets/avatar-favicon-32.png?v=20251219b" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/avatar-apple-touch.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <header class="topbar topbar-shell">
+    <div class="topbar-inner">
+      <a class="site-name page-fx" href="../index.html">
+        <img src="../assets/avatar.webp" width="28" height="28" alt="" />
+        Shawn
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="page-fx nav-link" href="../index.html">首页</a>
+        <a class="page-fx nav-link" href="../other.html">全部作品</a>
+        <a class="page-fx nav-link" href="../docs.html">工具</a>
+      </nav>
+    </div>
+  </header>
+  <div class="site-stage">
+  <div class="page-head">
+    <h1>chrome-cookie-export</h1>
+    <p class="subtitle">Chrome Cookie 导出 · Agent Skill</p>
+  </div>
+  <main class="main">
+    <section class="section">
+      <h2>做什么</h2>
+      <div class="doc-prose">
+        <p>在<strong>本机已登录</strong>的 Chrome 上，按<strong>域名白名单</strong>解密并导出 Cookie 为 JSON，供后续脚本或 Agent 发已登录请求——<strong>不涉及密码粘贴</strong>。</p>
+        <p>典型场景：本地工具需要站点会话（如编辑器类 Web 产品），又不想把账号密码写进仓库。</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2>怎么用（概念）</h2>
+      <div class="doc-prose">
+        <ul>
+          <li>维护白名单 JSON，列出允许导出的域名</li>
+          <li>运行 Python 导出脚本；Chrome 占用数据库时可先退出浏览器</li>
+          <li>Keychain 授权仅在本机出现；导出文件<strong>勿提交</strong>公开 git</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section">
+      <h2>公开站说明</h2>
+      <div class="doc-prose">
+        <p>本站<strong>不提供</strong>在线 Cookie 抓取或代登录。仅作 Skill 能力说明；敏感路径、账号配置留在私有仓库与本机。</p>
+      </div>
+    </section>
+    <p class="work-nav">
+      <a class="page-fx" href="../other.html">← 全部作品</a>
+      ·
+      <a class="page-fx" href="../docs.html">工具与笔记</a>
+    </p>
+  </main>
+  <footer class="site-footer"><p><a class="page-fx" href="../index.html">返回首页</a></p></footer>
+  </div>
+  <script src="../assets/page-fx-enter.js"></script>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

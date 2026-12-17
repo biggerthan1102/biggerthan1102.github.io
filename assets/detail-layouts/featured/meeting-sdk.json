@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "kind": "featured",
+  "slug": "meeting-sdk",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "positioning",
+      "titleVariant": "display-serif",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "capabilities",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "none",
+      "sectionJoin": "rule",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "screens",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "mediaNativeUniform": true,
+      "sectionJoin": "figure-attach",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "integration",
+      "titleVariant": "headline",
+      "bodyVariant": "bullets",
+      "mediaLayout": "none",
+      "sectionJoin": "inset-continue",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "boundary",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "mediaNativeUniform": true,
+      "sectionJoin": "spacer-lg",
+      "sectionGlue": "figure-focus"
+    }
+  ]
+}
