@@ -1,0 +1,20 @@
+/* 彻底关闭 Solosuter #loader / #loader_bar 细线与黑幕（须在 styles.css 之后） */
+html.sol-no-loader #loader,
+#loader,
+#loader_bar,
+#loader::before,
+#loader::after {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  animation: none !important;
+  -webkit-animation: none !important;
+  transition: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}

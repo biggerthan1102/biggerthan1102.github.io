@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "product-studio",
+  "layoutRef": "assets/layout/detail/more/product-studio.json",
+  "meta": {
+    "title": "三层基准与门禁交付",
+    "summary": "A → B → C 三层基准推演出中间层档案与 repo：依赖只向下，靠通用契约与 gates 把聊天结论收成可签收成稿。",
+    "cover": "../assets/media/studio-gates-flow.svg",
+    "tags": [
+      "Pipeline",
+      "流程",
+      "门禁"
+    ]
+  },
+  "sections": [
+    {
+      "id": "why",
+      "title": "背景与目的",
+      "body": "一个人用 Agent 做站时，最容易失控的是：<strong>对话里改掉的版式、文案、路径，没有对应契约和验收</strong>，过几天无法判断「现在页面算不算交付完成」。\n\n这套管线把「能力基准」和「项目产物」分开：三层基准（A · pipeline → B · base → C · studio）负责定义层序、通用契约与五岗交付体系；中间层项目档案承接门禁与 <code>gates</code> 状态；最终 <strong>repo</strong> 是可运行实现与数据来源本身。\n\n此处的 A / B / C <strong>只指三层基准</strong>，项目内部不再嵌套第二套字母分层，而是统一按「岗位知识库 / 项目备忘 / 门禁交付物」三类区分。"
+    },
+    {
+      "id": "design",
+      "title": "怎么设计出来的",
+      "body": "分层来自「谁能公开复用、谁必须随项目走」，依赖方向只有向下。\n\n<strong>A · pipeline（管线入口）</strong>：定义顺序、进入哪一层、层间过关条件，并维护分层总览；不写各层内部细则，禁止跳层 approved。\n\n<strong>B · base（外延适配）</strong>：唯一读取 vendor 上游正文，消化为 provider、pipeline、路由与缺口登记，反哺 C 层；不克隆 vendor 全文，不直接写项目 DOM。\n\n<strong>C · studio（五岗交付 OS）</strong>：五岗知识库与门禁产物体系（BRIEF / SPEC / TECH / REPORT / SIGNOFF），定义<strong>通用内容格式与契约</strong>；不写死具体项目名、绝对路径或 repo 内部结构细节。\n\n<strong>中间层 studio-projects/&lt;project&gt;/</strong> 按三类组织：岗位知识库 <code>studio-*/knowledge/</code>、项目备忘 <code>00-notes/&lt;阶段&gt;/</code>（保留 <code>01-prd/</code>、<code>02-design/</code> 等阶段子目录以标明归属，跨阶段与私人规划放根）、门禁交付物 <code>01-prd/</code> … <code>05-uat/</code> 主文件。状态写在 <code>studio.config.json</code> 的 <strong>gates</strong>。\n\n<strong>repo</strong>：唯一运行真相——HTML、JSON、CSS、来源脚本与素材。聊天里的「先这样吧」若不回写门禁交付物或 repo 数据，在流程上视为<strong>未发生</strong>。"
+    },
+    {
+      "id": "build",
+      "title": "怎么做出来的（过程）",
+      "body": "门禁主链固定为 <strong>prd → design → dev → qa → uat</strong>；lite 与 full 走同一顺序，只是产物厚薄不同。\n\n<ol><li><strong>studio-pm</strong> 更新 BRIEF / 数据契约，把范围与 AC 写进门禁交付物，gates.prd → approved。</li><li><strong>studio-design</strong> 在 SPEC / 设计签收里固定版式枚举、段间 glue 与交互语义，gates.design → approved。</li><li><strong>studio-dev</strong> 在 repo 实现渲染与契约登记，留下 <strong>SELFTEST</strong>（命令、抽查路径、通过标准），gates.dev 记录完成。</li><li><strong>studio-qa</strong> 按用例表回归，缺陷回到 dev 或 pm，不靠口头「我看过了」。</li><li><strong>studio-uat</strong> 签收或列遗留；未签收不得把 gates 标满。</li></ol>\n\n四条硬原则约束整个过程：<strong>ABC 不能反向依赖</strong>（确有需要须上升为通用契约）、<strong>靠 ABC 能推演出 repo 好做新项目</strong>（删掉当前产物与中间层仍可重建骨架与渲染逻辑）、<strong>repo 自包含</strong>（来源脚本、取材清单、私有凭据都收进 repo，隐私文件 gitignore）、<strong>基于现状增删改查</strong>（禁止直接回退用户内容，不触碰 git 索引）。\n\n不可推演的<strong>种子数据</strong>单列，由使用者提供：来源 URL、slug ↔ 标题 ↔ 封面、cookie、客户素材、端口实例。scope 级变更须收回对应 gate，不能在对话里直接改 CSS 号称已上线。"
+    },
+    {
+      "id": "use",
+      "title": "可以怎么用",
+      "body": "<table class=\"detail-table\"><thead><tr><th>你想…</th><th>建议入口</th></tr></thead><tbody><tr><td>开一个新项目</td><td>从 A 层入口读分层结构 → 按 B/C 补通用契约 → 建中间层档案 → 推演 repo 骨架</td></tr><tr><td>记调研或评审留痕</td><td>写 <code>00-notes/&lt;阶段&gt;/</code>（如 <code>00-notes/01-prd/</code>）；跨阶段/私人规划放 <code>00-notes/</code> 根</td></tr><tr><td>加一篇详情</td><td>先 pm 改契约/AC → design 选 layout 枚举 → dev 在 repo 增 data + layout → qa 对 AC</td></tr><tr><td>Agent 想改卡片阴影/间距</td><td>若无 AC：先 pm 或 design 补 scope、收回 gate，再改 repo</td></tr><tr><td>自查漏了啥</td><td>STUDIO-SELF-AUDIT：缺通用能力先补 C 层知识库，再写门禁交付物，最后动代码</td></tr><tr><td>公开分享</td><td>三层基准公开可复用；项目备忘脱敏；repo 独立公开，不夹上层描述</td></tr></tbody></table>\n\nlite 适合个人作品集这种 <strong>托管在 GitHub Pages、无服务端</strong> 的项目；full 适合要压测、权限、发布的团队项目，但门禁顺序不变。"
+    },
+    {
+      "id": "diagram",
+      "title": "分层结构与门禁主链",
+      "body": "下图表示大 ABC 三层基准 → 中间层项目档案 → repo 的依赖方向、项目内部分类与 gates 顺序；不是界面稿。细则以各层入口与门禁交付物为准。",
+      "media": [
+        {
+          "src": "../assets/media/studio-gates-flow.svg",
+          "alt": "三层基准、中间层分类、repo 与 gates 主链",
+          "caption": "分层与主链"
+        }
+      ]
+    },
+    {
+      "id": "instance",
+      "title": "在本站的落点",
+      "body": "当前实例是 <strong>personal-pages</strong> 中间层档案 + <strong>biggerthan1102.github.io</strong> 成稿仓。代表项目（会议、Hayo 等）走 <code>featured</code> 详情；工具、结构与技术笔记走 <code>more</code> 详情，与代表项目正文分开维护。\n\n你从访客入口逛站，看到的是自包含的 repo；从档案读 BRIEF / SPEC，看到的是契约与 gates。两者通过同一套门禁对齐，而不是要求访客去理解分层目录。"
+    }
+  ],
+  "relatedLinks": [
+  ]
+}

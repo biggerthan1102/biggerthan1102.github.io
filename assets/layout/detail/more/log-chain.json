@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "log-chain",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "sec-1",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "single",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "sec-2",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "single",
+      "sectionJoin": "rule",
+      "sectionGlue": "prose-tight"
+    }
+  ]
+}

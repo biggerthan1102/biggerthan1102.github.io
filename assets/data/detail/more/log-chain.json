@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "log-chain",
+  "layoutRef": "assets/layout/detail/more/log-chain.json",
+  "meta": {
+    "title": "实现基于链式调用的 log 日志模块",
+    "summary": "从 Masonry 的点语法链式调用切入，逐步设计并实现一个基于链式调用的 log 日志模块。",
+    "cover": "assets/media/log-chain-cover.svg",
+    "tags": [
+      "Swift",
+      "日志",
+      "链式调用"
+    ]
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "body": "<strong>点语法基本概念</strong>\n\n<ol><li>property<ol><li>@property (nonatomic) NSString *str1;</li><li>自动生成 get 方法 - (NSString *) str1;</li><li>可以使用点语法 self.str1;</li></ol></li><li>get 方法 (无参数, 有返回值)<ol><li>不需要 property, 直接定义一个 get 方法 - (NSString *) str2;</li><li>正常情况下都是当做一个实例方法 [self str2];</li><li>可以使用点语法 self.str2;</li></ol></li></ol>\n\n<strong>Masonry</strong>\n\n可以先看 MASConstraintMaker 和 MASConstraint 的定义, 逻辑实现可暂时忽略\n\n<pre data-lang=\"Objective-C\"><code>@interface MASConstraintMaker : NSObject\n\n@property (nonatomic, strong, readonly) MASConstraint *left;\n@property (nonatomic, strong, readonly) MASConstraint *top;\n@property (nonatomic, strong, readonly) MASConstraint *right;\n@property (nonatomic, strong, readonly) MASConstraint *bottom;</code></pre>\n\n<pre data-lang=\"Objective-C\"><code>@interface MASConstraint : NSObject\n\n- (MASConstraint * (^)(MASEdgeInsets insets))insets;\n- (MASConstraint * (^)(id attr))equalTo;\n\n- (MASConstraint *)left;\n- (MASConstraint *)top;</code></pre>\n\nMASConstraintMaker 中只有属性, 负责生产和存储 MASConstraint\n\nMASConstraint 中没有属性, 只负责两种类型的 get 方法\n\n返回值是 block 的 get 方法, 需要额外传参, 再由 block 返回 MASConstraint\n\n返回值不是 block 的 get 方法, 直接返回 MASConstraint\n\n所以链式调用的可能出现的组合是\n\nmaker.left.top.insets(UIEdgeInsets).width.equalTo(100).height.equalTo(100)\n\n<strong>现在可以开始设计日志模块了!</strong>\n\n<strong>为什么要用链式调用?</strong>\n\n日志收集通常参数会有很多, 而 OC 又不支持默认参数, 经常会出现值的重复构造或者只需要一个参数有值, 其他为空但又不得不写全. \n\n设计一个 maker \n\n<pre data-lang=\"Objective-C\"><code>@interface AgoraRteLogTubeDataMaker : NSObject\n- (AgoraRteLogTubeDataMaker *(^)(AgoraLogTag))tag;\n- (AgoraRteLogTubeDataMaker *(^)(NSTimeInterval))startTime;\n- (AgoraRteLogTubeDataMaker *(^)(NSString *))parameters;\n- (AgoraRteLogTubeDataMaker *(^)(NSString *))message;\n- (AgoraRteLogTubeDataMaker *(^)(NSString *))extra;\n- (AgoraRteLogTubeDataMaker *(^)(NSString *))fromClass;\n- (AgoraRteLogTubeDataMaker *(^)(NSString *))method;\n- (AgoraRteLogTubeDataMaker *(^)(NSInteger))line;\n\n- (void(^)(void))log;\n@end</code></pre>\n\n定义三种类型的 maker\n\n<pre data-lang=\"Objective-C\"><code>@interface AgoraRteLogTube : NSObject\n\n@property (nonatomic, strong, readonly) AgoraRteLogTubeDataMaker *info;\n@property (nonatomic, strong, readonly) AgoraRteLogTubeDataMaker *warning;\n@property (nonatomic, strong, readonly) AgoraRteLogTubeDataMaker *error;\n\n@end</code></pre>\n\n调用处\n\n<pre data-lang=\"Objective-C\"><code>\nAgoraRteLogTube *logTube = [AgoraRteLogTube new];\n\nlogTube.info.tag(@&quot;tag&quot;).message(@&quot;这是 info&quot;).log();\nlogTube.warning.tag(@&quot;tag&quot;).message(@&quot;这是 warning&quot;).log();\nlogTube.error.tag(@&quot;tag&quot;).message(@&quot;这是 error&quot;).log();</code></pre>"
+    },
+    {
+      "id": "sec-2",
+      "title": "参考",
+      "media": [
+        {
+          "src": "assets/media/log-chain-cover.svg",
+          "alt": "链式调用 log 模块设计示意：Maker 点语法链与 info / warning / error 三类输出",
+          "caption": "链式调用与 Maker 设计示意"
+        }
+      ]
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "在 Notion 中查看原文",
+      "href": "https://forested-stitch-258.notion.site/log-1394a70b71ff466a9bc52b8c2fcde245"
+    }
+  ]
+}

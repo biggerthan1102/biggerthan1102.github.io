@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Instruments 内存排查：闭包捕获与 weak 修复">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf9f7"/>
+      <stop offset="1" stop-color="#cdece8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#176b87"/>
+    </marker>
+    <marker id="arrLeak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d1684f"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="900" height="520" fill="url(#bg)"/>
+    <rect width="900" height="48" fill="#0f4c63"/>
+    <text x="24" y="30" fill="#ffffff" font-size="14.5" font-weight="700">Instruments · Debug Memory Graph</text>
+    <text x="876" y="30" fill="#bfe9e5" font-size="11" text-anchor="end">Swift 内存排查笔记</text>
+
+    <!-- 引用关系示意 -->
+    <rect x="32" y="72" width="508" height="372" rx="16" fill="#ffffff" stroke="#04364a" stroke-opacity=".14" stroke-width="1.5"/>
+    <text x="52" y="100" fill="#0f4c63" font-size="12" font-weight="700">引用关系 · 闭包捕获导致的泄漏</text>
+
+    <path d="M156 188 H224" stroke="#176b87" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M320 190 L368 228" stroke="#176b87" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M380 300 L318 340" stroke="#176b87" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M240 366 Q150 366 148 254" stroke="#d1684f" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrLeak)"/>
+    <text x="124" y="316" fill="#d1684f" font-size="10.5" font-weight="700" transform="rotate(-90 124 316)">循环持有</text>
+
+    <circle cx="112" cy="188" r="40" fill="#eaf9f7" stroke="#176b87" stroke-width="2"/>
+    <text x="112" y="193" fill="#04364a" font-size="12" font-weight="700" text-anchor="middle">Timer</text>
+    <circle cx="272" cy="188" r="46" fill="#dafffb" stroke="#176b87" stroke-width="2"/>
+    <text x="272" y="184" fill="#04364a" font-size="11.5" font-weight="700" text-anchor="middle">Swift</text>
+    <text x="272" y="200" fill="#04364a" font-size="11.5" font-weight="700" text-anchor="middle">closure</text>
+    <circle cx="408" cy="268" r="44" fill="#eaf9f7" stroke="#176b87" stroke-width="2"/>
+    <text x="408" y="272" fill="#04364a" font-size="11" font-weight="700" text-anchor="middle">roomControl</text>
+    <circle cx="272" cy="366" r="44" fill="#fff2ee" stroke="#d1684f" stroke-width="2"/>
+    <text x="272" y="362" fill="#04364a" font-size="11" font-weight="700" text-anchor="middle">AgoraRte</text>
+    <text x="272" y="380" fill="#d1684f" font-size="10.5" font-weight="700" text-anchor="middle">未释放 ×3</text>
+
+    <rect x="52" y="404" width="468" height="26" rx="8" fill="#eaf9f7"/>
+    <text x="66" y="422" fill="#0f4c63" font-size="10.5" font-weight="600">修复：捕获列表加 weak，并在 deinit 中释放 Timer → deinit 执行</text>
+
+    <!-- 标题区 -->
+    <rect x="564" y="72" width="304" height="372" rx="16" fill="#0f4c63"/>
+    <text x="588" y="120" fill="#64ccc5" font-size="11" font-weight="700" letter-spacing="1">NOTION TECH NOTE</text>
+    <text x="588" y="170" fill="#ffffff" font-size="25" font-weight="700">Instruments</text>
+    <text x="588" y="204" fill="#ffffff" font-size="25" font-weight="700">内存排查</text>
+    <text x="588" y="242" fill="#c8f0e8" font-size="11.5">堆栈追踪 → 关系图 → 定位泄漏 → weak</text>
+
+    <rect x="588" y="272" width="256" height="34" rx="9" fill="#176b87" fill-opacity=".55"/>
+    <text x="602" y="294" fill="#dafffb" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Malloc Stack Logging</text>
+    <rect x="588" y="314" width="256" height="34" rx="9" fill="#176b87" fill-opacity=".55"/>
+    <text x="602" y="336" fill="#dafffb" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Debug Memory Graph</text>
+    <rect x="588" y="356" width="256" height="34" rx="9" fill="#176b87" fill-opacity=".55"/>
+    <text x="602" y="378" fill="#dafffb" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">weak + Timer.invalidate()</text>
+    <text x="588" y="422" fill="#bfe9e5" font-size="10.5">Swift · 闭包捕获 · Instruments</text>
+  </g>
+</svg>

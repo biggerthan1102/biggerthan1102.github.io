@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "xiumi",
+  "layoutRef": "assets/layout/detail/more/xiumi.json",
+  "meta": {
+    "title": "Word → 秀米排版流水线",
+    "summary": "本地双端口：8765 转化 docx，8766 预览对比多套模板；确认后用推送或复制 HTML 导入秀米，图片经 sid 上传 CDN。",
+    "cover": "../assets/media/xiumi/entry.png",
+    "tags": [
+      "Python",
+      "排版",
+      "侧项"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "title": "背景",
+      "body": "品牌与培训稿多在 Word 里定稿，进秀米后常常要重排版、重传图。官方没有面向个人的批量转换 API，发稿仍依赖编辑器里的手工导入。\n\n本侧项把流程收成可重复流水线：解析 Word 结构 → 套用模板 JSON → 本地预览多套样式 → 满意后再进秀米。客户文章与仓库里的演示稿分开列出，避免运营点到演示产物。"
+    },
+    {
+      "id": "entry",
+      "title": "Entry（8765）",
+      "body": "转化页负责选单份 docx 并执行转换：文件写入 <code>input/</code>，调用 <code>convert_doc.py</code>，进度与报错在弹窗里逐步展示，而不是只在终端里一闪而过。\n\n可配置本机秀米 sid，图片会上传到秀米 CDN 并写回 HTML 引用。同一页还能启停本地服务、打开 8766 预览，少在终端和浏览器之间来回切。",
+      "media": [
+        {
+          "src": "../assets/media/xiumi/entry.png",
+          "alt": "Entry 转化页：选文件、配置 sid、启动服务",
+          "caption": "转化页"
+        },
+        {
+          "src": "../assets/media/xiumi/convert-modal.png",
+          "alt": "转化进度弹窗：步骤日志与完成状态",
+          "caption": "转化进度"
+        }
+      ]
+    },
+    {
+      "id": "preview",
+      "title": "Preview 列表（8766）",
+      "body": "预览站是 Hash SPA。列表只显示客户文章目录，过滤掉 <code>演示_*</code> 演示稿；每张卡片带样式 chip 和简单统计，空列表会引导回 Entry 做转化。\n\n顶栏可进演示稿、打开样式说明（<code>#/themes</code>），或在「更多」里重建预览、仅重启 8766。点进某篇文章后进入三列对比与导入（见后两节）。",
+      "media": [
+        {
+          "src": "../assets/media/xiumi/preview-list.png",
+          "alt": "文章列表：卡片、统计与顶栏入口",
+          "caption": "文章列表"
+        },
+        {
+          "src": "../assets/media/xiumi/themes-page.png",
+          "alt": "样式说明页：模板语义、配色与示例预览",
+          "caption": "样式说明"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "三列对比",
+      "body": "路由为 <code>#/a/<文章名>/<样式 id></code>。左侧切换样式，右侧三列 iframe 并排：秀米 CDN、本地 HTML、示例设计稿，同一套 Word 在不同模板下的差异一眼能看清。\n\n定稿后使用顶栏「推送到秀米」或「复制内容到秀米」。无会员通常走推送 + 秀米侧书签；有会员也可复制 HTML，在秀米里用菜单导入。具体操作见下一节线框。",
+      "media": [
+        {
+          "src": "../assets/media/xiumi/compare-three-col.png",
+          "alt": "文章详情三列对比与顶栏导入按钮",
+          "caption": "三列对比"
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "title": "导入秀米",
+      "body": "路径一（推送 + 书签）：在预览页点「推送到秀米」，HTML 暂存到本机；打开秀米编辑器，点「从预览导入」，等待加载完成即可在编辑框里继续改。\n\n路径二（复制 + HTML）：在预览页点「复制内容到秀米」，到秀米顶栏「更多」里选「导入 HTML 代码」，粘贴确认。\n\n两条路都会在预览侧 Toast 或横幅提醒：秀米里还有一步要点。列表或详情里「重新转化」时，进度弹窗与 Entry 同款，日志可展开，出错段落会单独标出。",
+      "media": [
+        {
+          "src": "../assets/media/xiumi/push-bookmark.svg",
+          "alt": "线框：推送书签导入与复制 HTML 导入两条路径",
+          "caption": "两条导入路径"
+        }
+      ]
+    }
+  ]
+}

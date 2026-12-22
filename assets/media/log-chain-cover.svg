@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="实现基于链式调用的 log 日志模块">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf9f7"/>
+      <stop offset="1" stop-color="#cdece8"/>
+    </linearGradient>
+  </defs>
+  <g font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="900" height="520" fill="url(#bg)"/>
+    <rect width="900" height="48" fill="#0f4c63"/>
+    <text x="24" y="30" fill="#ffffff" font-size="14.5" font-weight="700">链式调用 · log 日志模块</text>
+    <text x="876" y="30" fill="#bfe9e5" font-size="11" text-anchor="end">从 Masonry 点语法切入</text>
+
+    <!-- 点语法链式代码 -->
+    <rect x="32" y="72" width="508" height="372" rx="16" fill="#04364a"/>
+    <circle cx="60" cy="100" r="5" fill="#d1684f"/>
+    <circle cx="78" cy="100" r="5" fill="#f0c46b"/>
+    <circle cx="96" cy="100" r="5" fill="#64ccc5"/>
+    <text x="480" y="104" fill="#8fc6c1" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">Objective-C</text>
+
+    <line x1="70" y1="140" x2="70" y2="380" stroke="#176b87" stroke-width="2" stroke-dasharray="4 4"/>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+      <circle cx="70" cy="152" r="5" fill="#64ccc5"/>
+      <text x="92" y="156" fill="#ffffff" font-size="14" font-weight="700">maker</text>
+      <circle cx="70" cy="198" r="5" fill="#64ccc5"/>
+      <text x="92" y="202" fill="#dafffb" font-size="13">  .tag(.rte)</text>
+      <circle cx="70" cy="244" r="5" fill="#64ccc5"/>
+      <text x="92" y="248" fill="#dafffb" font-size="13">  .startTime(t0)</text>
+      <circle cx="70" cy="290" r="5" fill="#64ccc5"/>
+      <text x="92" y="294" fill="#dafffb" font-size="13">  .message(@"...")</text>
+      <circle cx="70" cy="336" r="5" fill="#64ccc5"/>
+      <text x="92" y="340" fill="#dafffb" font-size="13">  .line(__LINE__)</text>
+      <circle cx="70" cy="382" r="5" fill="#f0c46b"/>
+      <text x="92" y="386" fill="#64ccc5" font-size="13" font-weight="700">  .emit();</text>
+    </g>
+    <text x="52" y="422" fill="#8fc6c1" font-size="10.5">属性 get → Block get → 返回 Maker，拼出可选参数的日志调用</text>
+
+    <!-- 标题区 -->
+    <rect x="564" y="72" width="304" height="372" rx="16" fill="#ffffff" stroke="#04364a" stroke-opacity=".14" stroke-width="1.5"/>
+    <text x="588" y="118" fill="#176b87" font-size="11" font-weight="700" letter-spacing="1">NOTION TECH NOTE</text>
+    <text x="588" y="164" fill="#04364a" font-size="20" font-weight="700">实现基于链式调用的</text>
+    <text x="588" y="194" fill="#04364a" font-size="20" font-weight="700">log 日志模块</text>
+    <text x="588" y="230" fill="#176b87" font-size="11.5">参数可选、不必写全，调用像句子一样展开</text>
+
+    <rect x="588" y="260" width="256" height="36" rx="9" fill="#eaf9f7"/>
+    <text x="602" y="283" fill="#0f4c63" font-size="11" font-weight="600">① 点语法与 get 方法</text>
+    <rect x="588" y="304" width="256" height="36" rx="9" fill="#eaf9f7"/>
+    <text x="602" y="327" fill="#0f4c63" font-size="11" font-weight="600">② Masonry 的 Maker / Block</text>
+    <rect x="588" y="348" width="256" height="36" rx="9" fill="#dafffb"/>
+    <text x="602" y="371" fill="#0f4c63" font-size="11" font-weight="600">③ LogTubeDataMaker 实现</text>
+    <text x="588" y="422" fill="#176b87" font-size="10.5">Objective-C · Masonry · 链式调用</text>
+  </g>
+</svg>

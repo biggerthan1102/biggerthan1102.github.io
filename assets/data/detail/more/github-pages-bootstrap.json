@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "github-pages-bootstrap",
+  "layoutRef": "assets/layout/detail/more/github-pages-bootstrap.json",
+  "meta": {
+    "title": "GitHub Pages 建站与推送",
+    "summary": "公开 Skill：把新机/新账号上架 user.github.io 收成一条 bootstrap 命令，与站点成稿解耦。",
+    "cover": "../assets/media/ghp-bootstrap-steps.svg",
+    "tags": [
+      "Pages",
+      "Skill",
+      "macOS"
+    ]
+  },
+  "sections": [
+    {
+      "id": "why",
+      "title": "背景与目的",
+      "body": "个人站需要 <strong>稳定可重复的上线通路</strong>：换 Mac、换 GitHub 账号、或很久没碰 SSH 时，手工逐项对 Cookie、Deploy Key、建仓、remote、首次 push，经常在某一环卡住半天。\n\n本 Skill 的目的不是「教你怎么写首页」，而是 <strong>在 macOS 上一次性打通</strong> <code>https://<user>.github.io/</code> 能访问。页面长什么样、有多少详情页，属于 <code>site_dir</code> 里的具体项目（例如 personal-pages 成稿仓），与 bootstrap <strong>永久解耦</strong>。\n\n这样 Agent 和人都能分工：bootstrap 只问配置与权限；内容迭代只在 Pages 仓里 git push，避免每次改文案都碰 Playwright 建仓。"
+    },
+    {
+      "id": "design",
+      "title": "怎么设计出来的",
+      "body": "核心决策有三条。\n\n<strong>第一，鉴权与内容分仓。</strong> Skill 包放脚本与 <code>references/</code>；<code>config.json</code> 里的 <code>site_dir</code> 指向真正的 Git 仓（通常 <code>~/projects/<user>.github.io</code>）。bootstrap 从不往 Skill 里塞某一站的 HTML 规范，避免「建站脚本」和「作品集 PRD」绑死。\n\n<strong>第二，可恢复的人机协作点。</strong> SSH 首次不通时，机器无法代你在 GitHub 网页点保存，因此约定退出码 <strong>10</strong>：脚本负责拷公钥、打开系统设置，<strong>人粘贴一次</strong>，再重跑。Cookie 走 Chrome 导出，适配已登录态，而不是硬编码 token。\n\n<strong>第三，验收可脚本化。</strong> 成功标准写死为 curl 用户站根路径 200，而不是「肉眼看好像上去了」。空目录时允许按 default-site-scaffold 生成最小壳（index + serve 8790），但 <strong>不覆盖</strong> 已有成稿。\n\n图示 Skill 在 references 里保留「用户站 vs 项目站」等通用说明；本项目成稿 IA 不在此包内。"
+    },
+    {
+      "id": "build",
+      "title": "怎么做出来的（过程）",
+      "body": "实现上是一条 shell 编排加两个小 Python 模块。\n\n<code>bootstrap.sh</code> 顺序执行：读取 <strong>config.json</strong>（gitignore）→ 调 Cookie 导出（可能触发 Keychain）→ 检查/生成 SSH 钥并与 <code>~/.ssh/config</code> 对齐 → 运行 <strong>github_pages_autosetup.py</strong>（Playwright 登录态下创建 <code>user.github.io</code> 仓库并尝试网页添加 Deploy Key）→ 在 <code>site_dir</code> 内 <code>git remote</code> + <strong>push</strong> → <strong>curl</strong> 线上 URL。\n\n中间过程刻意<strong>可重入</strong>：exit 10 后不必从 Cookie 重来，只需补 SSH 再继续 push。换账号则必须整条链重做，因为 Cookie 与 remote 都换了。\n\n<code>site_dir</code> 若已有 biggerthan1102.github.io 这类成稿，bootstrap 只补通路；日常维护是本地 <code>serve.sh</code> 预览、改静态文件、commit push，与脚本包无关。"
+    },
+    {
+      "id": "use",
+      "title": "可以怎么用",
+      "body": "<table class=\"detail-table\"><thead><tr><th>场景</th><th>做法</th></tr></thead><tbody><tr><td>新机器首次建站</td><td><code>cp config.example.json config.json</code>，填 user/email/site_dir/私钥路径 → <code>bash bootstrap.sh</code></td></tr><tr><td>SSH 报错 exit 10</td><td>按提示粘贴公钥到 GitHub → 再跑 bootstrap 或仅 push</td></tr><tr><td>换 GitHub 账号</td><td>改 config、Chrome 登录新号、重导 Cookie、新 site_dir 或清 remote</td></tr><tr><td>只改页面内容</td><td>在 site_dir 内编辑，<strong>不要</strong>重跑 bootstrap</td></tr><tr><td>本地看一眼</td><td>site_dir 根目录 <code>./serve.sh</code>，默认 <strong>8790</strong></td></tr></tbody></table>\n\n给 Agent 用时：要 <strong>all</strong> 权限（Keychain、浏览器、网络、git、ssh）；成功后让用户自己打开用户站 URL 验收内容，bootstrap 不评价设计好坏。"
+    },
+    {
+      "id": "diagram",
+      "title": "流程示意",
+      "body": "左：Skill 内脚本链；右：push 后远端用户站与本机 <code>site_dir</code>、serve 的关系。仅为结构说明，不是某一站点的页面截图。",
+      "media": [
+        {
+          "src": "../assets/media/ghp-bootstrap-steps.svg",
+          "alt": "Cookie、SSH、建仓、push",
+          "caption": "bootstrap"
+        },
+        {
+          "src": "../assets/media/ghp-serve-preview.svg",
+          "alt": "线上 URL 与本地 8790",
+          "caption": "预览"
+        }
+      ]
+    },
+    {
+      "id": "bounds",
+      "title": "明确不做",
+      "body": "不写详情 JSON 契约、不长滚动首页 IA、不绑 Solosuter 皮肤；不替代 product-studio 门禁；不把 personal-pages 的 BRIEF 抄进 <code>references/</code>。\n\n若你已经有 Pages 成稿仓，本 Skill 只解决「第一次能 push 上去」；之后所有产品工作都在成稿仓 + 档案里进行。"
+    }
+  ],
+  "relatedLinks": [
+  ]
+}

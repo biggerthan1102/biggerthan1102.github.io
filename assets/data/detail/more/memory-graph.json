@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "memory-graph",
+  "layoutRef": "assets/layout/detail/more/memory-graph.json",
+  "meta": {
+    "title": "Instruments 内存排查",
+    "summary": "用 Memory Graph 定位 Swift 闭包捕获导致的内存泄漏：从打开堆栈追踪、采集关系图，到 weak 修饰与 Timer 释放的完整流程。",
+    "cover": "assets/media/memory-graph-cover.svg",
+    "tags": [
+      "Swift",
+      "Instruments",
+      "内存排查"
+    ]
+  },
+  "sections": [
+    {
+      "id": "prepare",
+      "title": "准备：打开堆栈追踪",
+      "body": "打开 <strong>Malloc Scribble</strong> 和 <strong>Malloc Stack Logging</strong>，否则无法追踪到调用堆栈。",
+      "media": [
+        {
+          "src": "../assets/media/memory-graph/01-scribble.jpg",
+          "alt": "Xcode Diagnostics 中开启 Malloc Scribble 与 Malloc Stack Logging",
+          "caption": "开启堆栈追踪"
+        }
+      ]
+    },
+    {
+      "id": "capture",
+      "title": "采集：Profile 与 Debug Memory Graph",
+      "body": "Product → Profile 重新安装一个独立的 app，打开 Instruments，选择需要的工具。也可先用 Product → Analyze 做静态分析。运行 app 后，选择 Debug Memory Graph。",
+      "media": [
+        {
+          "src": "../assets/media/memory-graph/02-profile.png",
+          "alt": "Product 菜单中的 Profile 与 Analyze 入口",
+          "caption": "Profile / Analyze"
+        },
+        {
+          "src": "../assets/media/memory-graph/03-memory-graph.jpg",
+          "alt": "Instruments 中 Debug Memory Graph 按钮与运行中的 app",
+          "caption": "Debug Memory Graph"
+        }
+      ]
+    },
+    {
+      "id": "read-graph",
+      "title": "读懂关系图",
+      "body": "数字表示有几个该类的实例对象，每个实例对象的引用关系可以看右侧的关系图，它们应该是单向的。\n\n如果有循环引用问题，箭头会指向形成一个圈，这种情况很好解决。但如果某个类的 deinit 不执行、关系图里也没有形成圈，就可能不是循环引用导致的不能释放。\n\n注意：有些引用关系没有直接以图形显示出来，点击右上角省略号展开，可以看到完整的引用关系列表。"
+    },
+    {
+      "id": "example",
+      "title": "例子：AgoraRte 没有释放",
+      "body": "进入页面 B 时会初始化 AgoraRte，用到许多相关类，此时它后面的数字是 38。退出页面 B 后，理论上 AgoraRte 不应再出现，但实际仍有 3 个实例对象没有释放。",
+      "media": [
+        {
+          "src": "../assets/media/memory-graph/04-leak-instance.jpg",
+          "alt": "Memory Graph 中 AgoraRte 后面显示 3 个未释放的实例",
+          "caption": "未释放的实例"
+        }
+      ]
+    },
+    {
+      "id": "closure",
+      "title": "定位：Swift 闭包捕获了 roomControl",
+      "body": "选择其中一个没释放的 AgoraRteEngine，看它的关系图：<code>Swift closure context → capture → FcrMainRoomControlImp → engineObject</code>。\n\n可以看到 FcrMainRoomControlImp 被一个 Swift 闭包捕获，所以它不能释放；由于它不能释放，导致一堆被它持有的类也不能释放，根本没办法通过简单看代码来发现源头在哪。",
+      "media": [
+        {
+          "src": "../assets/media/memory-graph/05-closure.jpg",
+          "alt": "关系图展示 Swift closure context 捕获 FcrMainRoomControlImp",
+          "caption": "闭包捕获链"
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "title": "解决：加 weak，再补 Timer 释放",
+      "body": "选中节点，通过右边的堆栈定位到代码处，可以看到 Timer 的 block 内持有了 roomControl，也就是上面的 FcrMainRoomControlImp，而 roomControl 并没有用 weak 修饰。\n\n加上 weak 修饰后，deinit 能执行了，再次查看 Memory Graph 关系图，它不见了，至此解决了一个内存问题。\n\n但为什么呢？Timer 的闭包持有了 roomControl，导致它不能释放；Timer 释放就会释放 roomControl。原来 deinit 中并没有释放 Timer，所以真正的解决还需要补上 Timer 的释放。",
+      "media": [
+        {
+          "src": "../assets/media/memory-graph/06-fix-weak.jpg",
+          "alt": "给 roomControl 加上 weak 修饰后的代码",
+          "caption": "weak 修饰"
+        },
+        {
+          "src": "../assets/media/memory-graph/07-fix-verify.jpg",
+          "alt": "再次查看 Memory Graph，AgoraRteEngine 已消失",
+          "caption": "验证释放"
+        },
+        {
+          "src": "../assets/media/memory-graph/08-timer-release.jpg",
+          "alt": "在 deinit 中释放 Timer 的代码",
+          "caption": "释放 Timer"
+        }
+      ]
+    },
+    {
+      "id": "read-graph",
+      "title": "参考",
+      "body": "",
+      "media": [
+        {
+          "src": "assets/media/memory-graph-cover.svg",
+          "alt": "Swift closure → roomControl → AgoraRte 泄漏引用链与 weak / Timer 修复示意",
+          "caption": "泄漏引用链与修复示意"
+        }
+      ]
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "在 Notion 中查看原文",
+      "href": "https://forested-stitch-258.notion.site/Memory-Graph-ce7fd03aedd741738006eec76273ccf2?pvs=73"
+    }
+  ]
+}

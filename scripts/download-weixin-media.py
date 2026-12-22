@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从 weixin-full.json 下载稿内图到 detail-media/{kaola,lingochamp,hayo}/。"""
+"""从 weixin-full.json 下载稿内图到 assets/media/{kaola,lingochamp,hayo}/。"""
 from __future__ import annotations
 
 import json
@@ -11,8 +11,8 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 REPO = Path(__file__).resolve().parent.parent
-CACHE = REPO / "assets/detail-media/.fetch-cache/weixin-full.json"
-OUT_ROOT = REPO / "assets/detail-media"
+CACHE = REPO / "assets/media/.fetch-cache/weixin-full.json"
+OUT_ROOT = REPO / "assets/media"
 PREFIX_MAP = {"kaola": "kaola", "lingo": "lingochamp", "hayo": "hayo"}
 
 
@@ -69,7 +69,7 @@ def main() -> int:
             name = f"wx-{key.split('-', 1)[1][:8]}-{i:02d}{ext}"
             dest = OUT_ROOT / folder / name
             if download(url, dest):
-                rel = f"../assets/detail-media/{folder}/{name}"
+                rel = f"../assets/media/{folder}/{name}"
                 rel_paths.append(rel)
                 print("ok", name, dest.stat().st_size)
         if rel_paths:

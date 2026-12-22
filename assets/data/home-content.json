@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Shawn · 首页",
+    "description": "Shawn · 高级 iOS 开发工程师 · 上海。会议 RTE SDK、生成式 AI 移动端、教育 0→1 与工程化交付。"
+  },
+  "aria": {
+    "closeMenu": "关闭菜单",
+    "hamburger": "菜单",
+    "scrollDown": "向下滚动",
+    "scrollTop": "回到顶部"
+  },
+  "nav": [
+    {
+      "href": "#intro",
+      "label": "首页"
+    },
+    {
+      "href": "#about",
+      "label": "关于"
+    },
+    {
+      "href": "#services",
+      "label": "服务"
+    },
+    {
+      "href": "#featured",
+      "label": "代表项目"
+    },
+    {
+      "href": "#more-works",
+      "label": "更多作品"
+    },
+    {
+      "href": "#contact",
+      "label": "联系"
+    }
+  ],
+  "header": {
+    "refLabel": "参考引用",
+    "refTitle": "Demo 未改稿对照"
+  },
+  "intro": {
+    "title": {
+      "greeting": "你好，我是 Shawn",
+      "role": "高级 iOS 开发工程师",
+      "location": "Based in 上海"
+    },
+    "primaryLabel": "联系我",
+    "primaryHref": "#contact",
+    "secondaryLabel": "代表项目",
+    "secondaryHref": "#featured",
+    "coverAlt": "Shawn · 卡通形象"
+  },
+  "about": {
+    "info": [
+      {
+        "label": "姓名",
+        "value": "Shawn"
+      },
+      {
+        "label": "方向",
+        "value": "iOS / SDK · Flutter"
+      },
+      {
+        "label": "邮箱",
+        "value": "biggerthan1102@gmail.com"
+      },
+      {
+        "label": "状态",
+        "value": "开放机会"
+      },
+      {
+        "label": "地点",
+        "value": "上海"
+      }
+    ],
+    "title": {
+      "lead": "关于",
+      "accent": "我"
+    },
+    "paragraphs": [
+      "十余年 iOS / Flutter 交付；会议 RTE SDK、生成式 AI 移动端与教育 0→1；版本 Owner 与工程化（Agent Skills、CI、静态站发布）。",
+      "Swift / Objective-C 与跨端协作；大型互动会场与弱网链路；AI 产品高速迭代；独立教育 App 从 0 上架与持续改版。"
+    ],
+    "stats": [
+      {
+        "number": "10+",
+        "label": "年商业交付"
+      },
+      {
+        "number": "4",
+        "label": "段核心经历"
+      },
+      {
+        "number": "4",
+        "label": "个代表项目"
+      },
+      {
+        "number": "9",
+        "label": "篇作品详情"
+      }
+    ],
+    "experience": {
+      "title": {
+        "lead": "工作",
+        "accent": "经历"
+      },
+      "intro": "较新在上：会议 RTE / AI 工具 / 语言学习 / 教育独立交付。",
+      "items": [
+        {
+          "period": "2023 - Present",
+          "title": "会议 SDK 核心开发",
+          "org": "视频会议公司"
+        },
+        {
+          "period": "2022 - 2023",
+          "title": "AI 移动端负责人",
+          "org": "AI 应用公司"
+        },
+        {
+          "period": "2020 - 2022",
+          "title": "版本 Owner / 核心开发",
+          "org": "教育科技公司"
+        },
+        {
+          "period": "2019 - 2020",
+          "title": "独立 iOS 开发",
+          "org": "教育公司 · 0→1"
+        }
+      ]
+    },
+    "skills": {
+      "title": {
+        "lead": "技能",
+        "accent": "概览"
+      },
+      "items": [
+        {
+          "name": "Swift / iOS",
+          "level": 100
+        },
+        {
+          "name": "RTC / 会议 SDK",
+          "level": 90
+        },
+        {
+          "name": "Flutter 跨端",
+          "level": 90
+        },
+        {
+          "name": "架构 / 组件化",
+          "level": 90
+        },
+        {
+          "name": "工程效率 / CI",
+          "level": 90
+        }
+      ]
+    }
+  },
+  "services": {
+    "title": {
+      "lead": "我能",
+      "accent": "提供"
+    },
+    "items": [
+      {
+        "tag": "10+ 年",
+        "title": "iOS 原生交付",
+        "text": "Swift / UIKit、性能与包体积、TestFlight 与 App Store 上架及版本维护。"
+      },
+      {
+        "tag": "大型会场",
+        "title": "会议 / RTC SDK",
+        "text": "互动会场 UI、aPaaS 集成、RTE 状态同步、弱网补拉与 SDK 场景库联调。"
+      },
+      {
+        "tag": "生成式 AI",
+        "title": "AI 移动端",
+        "text": "对话、绘画与工具发现等主链路；一周一版节奏下的需求拆解与上线把关。"
+      },
+      {
+        "tag": "0→1",
+        "title": "教育产品",
+        "text": "素质教育与出海语聊等品类；独立负责版本 Owner、订阅与多端体验。"
+      },
+      {
+        "tag": "Flutter",
+        "title": "跨端与工程化",
+        "text": "跨端组件与一致性；Agent Skills、CI、Word→秀米流水线与 GitHub Pages 发布。"
+      }
+    ]
+  },
+  "featured": {
+    "title": {
+      "lead": "代表",
+      "accent": "项目"
+    },
+    "intro": "会议 RTE、生成式 AI、教育与出海等交付案例。"
+  },
+  "moreWorks": {
+    "title": {
+      "lead": "更多",
+      "accent": "作品"
+    },
+    "intro": "侧项工具、排版流水线，以及 Skill / 档案类笔记。"
+  },
+  "contact": {
+    "title": {
+      "lead": "有项目？",
+      "sub": "欢迎聊聊"
+    },
+    "coverAlt": "Shawn · 卡通形象",
+    "email": "biggerthan1102@gmail.com",
+    "copy": {
+      "label": "复制邮箱",
+      "aria": "复制联系邮箱",
+      "copied": "已复制",
+      "hint": "邮箱已复制到剪贴板",
+      "failed": "复制失败，请手动选择邮箱"
+    }
+  }
+}

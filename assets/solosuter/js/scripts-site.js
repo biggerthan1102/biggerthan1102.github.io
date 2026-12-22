@@ -3,11 +3,12 @@
  * Swiper 来自 plugins.js
  */
 (function () {
-  const animateEls = document.querySelectorAll("[data-animate]");
-
+  let HOME_CONTENT = null;
 
   function loading() {
     document.body.classList.add("loaded");
+    document.documentElement.classList.add("sol-no-loader");
+    document.getElementById("loader")?.remove();
   }
 
   function inViewport(el, ratio) {
@@ -17,7 +18,7 @@
   }
 
   function scrollAnimation() {
-    animateEls.forEach((el) => {
+    document.querySelectorAll("[data-animate]").forEach((el) => {
       if (!inViewport(el, 1.15)) return;
       const name = el.dataset.animate || "fade-up";
       el.classList.add(name);
@@ -56,8 +57,8 @@
     });
     closeBtn?.addEventListener("click", close);
     overlay.addEventListener("click", close);
-    sidebar.querySelectorAll('a[href^="#"]').forEach((a) => {
-      a.addEventListener("click", close);
+    sidebar.addEventListener("click", (e) => {
+      if (e.target.closest('a[href^="#"]')) close();
     });
   }
 
@@ -176,18 +177,23 @@
   function homeHashFromDetailPath(href) {
     if (!href) return "";
     if (href.includes("featured/")) return "#featured";
-    if (href.includes("other/")) return "#other-works";
-    if (href.includes("notes/")) return "#tools-notes";
+    if (href.includes("more/")) return "#more-works";
     return "";
   }
 
-  function initCardSwiper(rootSel) {
+  function initCardSwiper(rootSel, extra = {}) {
     if (typeof Swiper === "undefined" || !document.querySelector(rootSel)) return;
+    const { breakpoints, ...swiperOpts } = extra;
+    const bp = breakpoints ?? {
+      580: { slidesPerView: 2 },
+      992: { slidesPerView: 3 },
+    };
     new Swiper(rootSel, {
-      slidesPerView: 1,
+      slidesPerView: 1 + 1 / 3,
       spaceBetween: 16,
       pagination: { el: `${rootSel} .swiper-pagination`, clickable: true },
-      breakpoints: { 580: { slidesPerView: 2 }, 992: { slidesPerView: 3 } },
+      breakpoints: bp,
+      ...swiperOpts,
     });
   }
 
@@ -196,7 +202,9 @@
       const a = e.target.closest(".card a[href]");
       if (!a) return;
       const href = a.getAttribute("href") || "";
-      if (!/^(featured|other|notes)\/[^/]+\.html/.test(href)) return;
+      const isLegacyDetail = /^(featured|more)\/[^/]+\.html/.test(href);
+      const isUnifiedDetail = /^detail\.html\?id=(featured|more)\/[^&/#]+/.test(href);
+      if (!isLegacyDetail && !isUnifiedDetail) return;
       const hash = homeHashFromDetailPath(href);
       if (hash) sessionStorage.setItem(HOME_RETURN_KEY, hash);
     });
@@ -239,14 +247,7 @@
 
   const HOME_CARD_SWIPERS = {
     featured: "#featured_cards",
-    other: "#other_works_cards",
-    notes: "#tools_notes_cards",
-  };
-
-  const HOME_CARD_PATH = {
-    featured: "featured",
-    other: "other",
-    notes: "notes",
+    more: "#more_works_cards",
   };
 
   function escapeHtml(str) {
@@ -256,12 +257,102 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getByPath(obj, path) {
+    return String(path || "")
+      .split(".")
+      .reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
+  }
+
+  /** 列表路径 → 渲染函数；HTML 只留空容器，条目完全由 home-content.json 决定 */
+  const HOME_LIST_RENDERERS = {
+    "nav": (item) =>
+      `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`,
+    "about.info": (item) =>
+      `<div class="about-info__item"><span>${escapeHtml(item.label)}</span><div class="about-info__text fw-medium">${escapeHtml(item.value)}</div></div>`,
+    "about.paragraphs": (text, i) =>
+      `<p${i === 0 ? ' class="fw-medium"' : ""}>${escapeHtml(text)}</p>`,
+    "about.stats": (item) =>
+      `<div class="stats__item"><span class="stats__number">${escapeHtml(item.number)}</span><p>${escapeHtml(item.label)}</p></div>`,
+    "about.experience.items": (item) =>
+      `<div class="experience-list__item"><div class="experience-list__block"><span class="experience-list__subtitle">${escapeHtml(item.period)}</span><span class="experience-list__title">${escapeHtml(item.title)}</span><p>${escapeHtml(item.org)}</p></div></div>`,
+    "about.skills.items": (item) => {
+      const level = Math.max(0, Math.min(100, Number(item.level) || 0));
+      return `<div class="skill-list__item"><span class="skill-list__title fw-semibold">${escapeHtml(item.name)}</span><div class="progress"><div class="progress__bar" style="--progress-width: ${level}%"><span class="progress__badge">${level}%</span></div></div></div>`;
+    },
+    "services.items": (item, i) =>
+      `<div class="service__item" data-animate="fade-up" data-animate-delay="${i * 100}ms"><div class="service__number">${escapeHtml(item.number || String(i + 1).padStart(2, "0"))}</div><div class="service__info"><span>${escapeHtml(item.tag)}</span><span class="service__title">${escapeHtml(item.title)}</span></div><div class="service__text">${escapeHtml(item.text)}</div></div>`,
+  };
+
+  async function initHomeContent() {
+    // 仅首页声明 data-home-content；详情页注入本脚本时不覆盖其 title / description
+    const url = document.documentElement.getAttribute("data-home-content");
+    if (!url) return null;
+    let data;
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) return null;
+      data = await res.json();
+    } catch {
+      return null;
+    }
+    HOME_CONTENT = data;
+
+    if (data.meta) {
+      if (data.meta.title) document.title = data.meta.title;
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc && data.meta.description) desc.setAttribute("content", data.meta.description);
+    }
+
+    document.querySelectorAll("[data-text]").forEach((el) => {
+      const val = getByPath(data, el.dataset.text);
+      if (val != null) el.textContent = String(val);
+    });
+    /** 结构化标题 → 还原字重/换行/入场动画，JSON 内不写 HTML 标签 */
+    function renderRichTitle(val) {
+      if (val == null) return "";
+      if (typeof val === "string") return escapeHtml(val);
+      if (val.greeting != null) {
+        return `${escapeHtml(val.greeting)} <span class="fw-semibold">${escapeHtml(val.role || "")}</span> <span data-animate="opacity" data-animate-delay="500ms">${escapeHtml(val.location || "")}</span>`;
+      }
+      if (val.sub != null) {
+        return `${escapeHtml(val.lead || "")}<br><span class="fw-semibold sol-cta-sub">${escapeHtml(val.sub)}</span>`;
+      }
+      if (val.accent != null) {
+        return `${escapeHtml(val.lead || "")}<span class="fw-semibold">${escapeHtml(val.accent)}</span>`;
+      }
+      return escapeHtml(String(val));
+    }
+    document.querySelectorAll("[data-rich]").forEach((el) => {
+      const val = getByPath(data, el.dataset.rich);
+      if (val != null) el.innerHTML = renderRichTitle(val);
+    });
+    document.querySelectorAll("[data-attr]").forEach((el) => {
+      String(el.dataset.attr)
+        .split(",")
+        .forEach((pair) => {
+          const idx = pair.indexOf(":");
+          if (idx < 0) return;
+          const attr = pair.slice(0, idx).trim();
+          const val = getByPath(data, pair.slice(idx + 1).trim());
+          if (attr && val != null) el.setAttribute(attr, String(val));
+        });
+    });
+    document.querySelectorAll("[data-list]").forEach((el) => {
+      const key = el.dataset.list;
+      const list = getByPath(data, key);
+      const render = HOME_LIST_RENDERERS[key];
+      if (Array.isArray(list) && render) {
+        el.innerHTML = list.map((item, i) => render(item, i)).join("");
+      }
+    });
+    return data;
+  }
+
   function renderHomeCardSlides(kind, cards) {
-    const segment = HOME_CARD_PATH[kind] || kind;
     return cards
       .map((card, i) => {
         const slug = card.slug || "";
-        const href = `${segment}/${slug}.html`;
+        const href = `detail.html?id=${encodeURIComponent(kind)}/${encodeURIComponent(slug)}`;
         const cover = escapeHtml(card.cover || "");
         const subtitle = escapeHtml(card.subtitle || "");
         const title = escapeHtml(card.title || slug);
@@ -273,7 +364,7 @@
 
   async function initHomeCardsFromManifest() {
     const manifestUrl =
-      document.documentElement.getAttribute("data-home-cards") || "assets/home-cards.json";
+      document.documentElement.getAttribute("data-home-cards") || "assets/data/home-cards.json";
     let data;
     try {
       const res = await fetch(manifestUrl, { cache: "no-store" });
@@ -294,8 +385,21 @@
     return touched;
   }
 
+  /** 整数张 + 下一张露约 1/3，提示可横滑 */
+  const HOME_CARD_SWIPER_BREAKPOINTS = {
+    580: { slidesPerView: 1 + 1 / 3 },
+    768: { slidesPerView: 2 + 1 / 3 },
+    992: { slidesPerView: 3 + 1 / 3 },
+  };
+
   function homeSwipers() {
-    Object.values(HOME_CARD_SWIPERS).forEach(initCardSwiper);
+    Object.values(HOME_CARD_SWIPERS).forEach((sel) => {
+      initCardSwiper(sel, {
+        breakpoints: HOME_CARD_SWIPER_BREAKPOINTS,
+        grabCursor: true,
+        resistanceRatio: 0.65,
+      });
+    });
   }
 
   function initSidebarSpy() {
@@ -408,7 +512,10 @@
 
 
   function initContactCopy() {
-    const EMAIL = "biggerthan1102@gmail.com";
+    const contact = HOME_CONTENT?.contact || {};
+    const copy = contact.copy || {};
+    const EMAIL = contact.email || "biggerthan1102@gmail.com";
+    const defaultLabel = copy.label || "复制邮箱";
     document.querySelectorAll(".contact-copy").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = btn.getAttribute("data-copy") || EMAIL;
@@ -419,13 +526,13 @@
         const label = btn.querySelector(".contact-copy-label");
         try {
           await navigator.clipboard.writeText(text);
-          if (label) label.textContent = "已复制";
-          if (hint) hint.textContent = "邮箱已复制到剪贴板";
+          if (label) label.textContent = copy.copied || "已复制";
+          if (hint) hint.textContent = copy.hint || "邮箱已复制到剪贴板";
         } catch {
-          if (hint) hint.textContent = "复制失败，请手动选择邮箱";
+          if (hint) hint.textContent = copy.failed || "复制失败，请手动选择邮箱";
         }
         window.setTimeout(() => {
-          if (label) label.textContent = "复制邮箱";
+          if (label) label.textContent = defaultLabel;
           if (hint) hint.textContent = "";
         }, 2200);
       });
@@ -463,17 +570,20 @@
     menu();
     scrollToElement();
     initHomeCardReturnAnchor();
-    void initHomeCardsFromManifest().then(() => {
-      homeSwipers();
-      setHomePendingHashFromLocation();
-      requestAnimationFrame(() => {
-        scrollToLocationHash();
-        window.setTimeout(() => initSidebarSpy(), 450);
+    void initHomeContent()
+      .then(initHomeCardsFromManifest)
+      .then(() => {
+        scrollAnimation();
+        contactForm();
+        initContactCopy();
+        homeSwipers();
+        setHomePendingHashFromLocation();
+        requestAnimationFrame(() => {
+          scrollToLocationHash();
+          window.setTimeout(() => initSidebarSpy(), 450);
+        });
       });
-    });
     if (document.querySelector("#blog_cards[data-site-read-random]")) void initSiteReadRandom();
-    contactForm();
-    initContactCopy();
     themeToggle();
   };
 

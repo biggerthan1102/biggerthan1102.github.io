@@ -1,3 +1,6 @@
 .DS_Store
 *.log
-assets/detail-media/.fetch-cache/
+*.pyc
+__pycache__/
+assets/media/.fetch-cache/
+sources/.private/

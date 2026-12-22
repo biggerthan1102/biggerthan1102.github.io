@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="GitHub Pages bootstrap 四步上线通路与分仓关系">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf9f7"/>
+      <stop offset="1" stop-color="#cdece8"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#176b87"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="900" height="520" fill="url(#bg)"/>
+    <rect width="900" height="48" fill="#0f4c63"/>
+    <text x="24" y="30" fill="#ffffff" font-size="15" font-weight="700">github-pages-bootstrap · 上线通路</text>
+    <text x="876" y="30" fill="#bfe9e5" font-size="11" text-anchor="end">鉴权与内容分仓</text>
+
+    <rect x="32" y="72" width="188" height="132" rx="14" fill="#ffffff" stroke="#04364a" stroke-opacity=".14" stroke-width="1.5"/>
+    <text x="48" y="100" fill="#176b87" font-size="12" font-weight="700">① 读配置与登录态</text>
+    <text x="48" y="126" fill="#04364a" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">config.json (gitignore)</text>
+    <text x="48" y="148" fill="#176b87" font-size="10.5">Chrome Cookie 导出</text>
+    <text x="48" y="170" fill="#176b87" font-size="10.5">site_dir 指向成稿仓</text>
+
+    <rect x="248" y="72" width="188" height="132" rx="14" fill="#ffffff" stroke="#04364a" stroke-opacity=".14" stroke-width="1.5"/>
+    <text x="264" y="100" fill="#176b87" font-size="12" font-weight="700">② SSH 钥对齐</text>
+    <text x="264" y="126" fill="#04364a" font-size="10.5">检查/生成密钥</text>
+    <text x="264" y="148" fill="#04364a" font-size="10.5">对齐 ~/.ssh/config</text>
+    <text x="264" y="170" fill="#176b87" font-size="10.5">exit 10 → 人粘公钥</text>
+
+    <rect x="464" y="72" width="188" height="132" rx="14" fill="#ffffff" stroke="#04364a" stroke-opacity=".14" stroke-width="1.5"/>
+    <text x="480" y="100" fill="#176b87" font-size="12" font-weight="700">③ Playwright 建仓</text>
+    <text x="480" y="126" fill="#04364a" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">&lt;user&gt;.github.io</text>
+    <text x="480" y="148" fill="#176b87" font-size="10.5">网页添加 Deploy Key</text>
+    <text x="480" y="170" fill="#176b87" font-size="10.5">空仓才生成最小壳</text>
+
+    <rect x="680" y="72" width="188" height="132" rx="14" fill="#0f4c63"/>
+    <text x="696" y="100" fill="#64ccc5" font-size="12" font-weight="700">④ push + 验收</text>
+    <text x="696" y="126" fill="#ffffff" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">git remote + push</text>
+    <text x="696" y="148" fill="#dafffb" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">curl 用户站根 → 200</text>
+    <text x="696" y="170" fill="#c8f0e8" font-size="10.5">线上可访问即过关</text>
+
+    <path d="M220 138 H242" stroke="#176b87" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M436 138 H458" stroke="#176b87" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M652 138 H674" stroke="#176b87" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 分仓关系 -->
+    <rect x="32" y="234" width="400" height="158" rx="16" fill="#ffffff" stroke="#04364a" stroke-opacity=".14" stroke-width="1.5"/>
+    <text x="52" y="262" fill="#0f4c63" font-size="14" font-weight="700">Skill 包 · 只管通路</text>
+    <text x="52" y="290" fill="#176b87" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bootstrap.sh · github_pages_autosetup.py</text>
+    <text x="52" y="314" fill="#176b87" font-size="11">references/ 放通用说明（用户站 vs 项目站）</text>
+    <text x="52" y="338" fill="#176b87" font-size="11">不写某站的 HTML 规范、IA 或门禁契约</text>
+    <text x="52" y="366" fill="#04364a" font-size="10.5" font-weight="600">exit 10 后可重入：补 SSH 继续 push</text>
+
+    <rect x="468" y="234" width="400" height="158" rx="16" fill="#dafffb" stroke="#176b87" stroke-opacity=".25" stroke-width="1.5"/>
+    <text x="488" y="262" fill="#0f4c63" font-size="14" font-weight="700">site_dir · 成稿仓</text>
+    <text x="488" y="290" fill="#176b87" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">index.html · detail.html · assets/</text>
+    <text x="488" y="314" fill="#176b87" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">./serve.sh → 127.0.0.1:8790</text>
+    <text x="488" y="338" fill="#176b87" font-size="11">日常迭代只改静态文件并 git push</text>
+    <text x="488" y="366" fill="#04364a" font-size="10.5" font-weight="600">已有成稿不覆盖；不替代门禁</text>
+
+    <path d="M432 313 H460" stroke="#176b87" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+    <rect x="32" y="418" width="836" height="72" rx="12" fill="#04364a" fill-opacity=".06"/>
+    <text x="52" y="447" fill="#04364a" font-size="12" font-weight="700">人机边界</text>
+    <text x="152" y="447" fill="#176b87" font-size="11">脚本负责拷公钥、打开设置、建仓与 push；人只在 exit 10 时粘贴一次公钥</text>
+    <text x="52" y="472" fill="#0f4c63" font-size="11">换 Mac 或换 GitHub 账号时重走整条链；只改页面内容不要重跑 bootstrap</text>
+  </g>
+</svg>

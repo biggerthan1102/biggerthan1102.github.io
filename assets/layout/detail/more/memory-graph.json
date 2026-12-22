@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "memory-graph",
+  "layout": {
+    "header": "hero-minimal",
+    "sectionFlow": "stream"
+  },
+  "sectionsLayout": [
+    {
+      "id": "prepare",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "single",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "capture",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "sectionJoin": "rule",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "read-graph",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "single",
+      "sectionJoin": "rule",
+      "sectionGlue": "article"
+    },
+    {
+      "id": "example",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "single",
+      "sectionJoin": "rule",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "closure",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "single",
+      "sectionJoin": "figure-attach",
+      "sectionGlue": "prose-tight"
+    },
+    {
+      "id": "fix",
+      "titleVariant": "headline",
+      "bodyVariant": "prose",
+      "mediaLayout": "gallery-grid",
+      "sectionJoin": "rule",
+      "sectionGlue": "prose-tight"
+    }
+  ]
+}

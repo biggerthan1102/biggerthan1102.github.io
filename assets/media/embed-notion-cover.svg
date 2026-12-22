@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Notion 嵌入阅读">
+  <rect width="400" height="300" fill="#DAFFFB"/>
+  <rect x="32" y="40" width="336" height="220" rx="16" fill="#fff" stroke="#176B87" stroke-width="2"/>
+  <rect x="56" y="72" width="120" height="12" rx="4" fill="#64CCC5"/>
+  <rect x="56" y="100" width="288" height="8" rx="3" fill="rgba(4,54,74,0.15)"/>
+  <rect x="56" y="120" width="260" height="8" rx="3" fill="rgba(4,54,74,0.12)"/>
+  <rect x="56" y="140" width="240" height="8" rx="3" fill="rgba(4,54,74,0.1)"/>
+  <path d="M200 168 L168 220 H232 Z" fill="none" stroke="#176B87" stroke-width="2" stroke-linejoin="round"/>
+  <text x="200" y="252" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#04364A">Notion 嵌入</text>
+</svg>

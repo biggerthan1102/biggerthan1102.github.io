@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "kind": "more",
+  "slug": "personal-pages",
+  "layoutRef": "assets/layout/detail/more/personal-pages.json",
+  "meta": {
+    "title": "本站档案与数据驱动成稿",
+    "summary": "首页整页数据驱动、详情按 id 读取 data/layout；档案写契约与 gates，repo 自包含成稿与数据来源。",
+    "cover": "../assets/media/detail-template-stack.svg",
+    "tags": [
+      "档案",
+      "Pages",
+      "JSON"
+    ]
+  },
+  "sections": [
+    {
+      "id": "why",
+      "title": "背景与目的",
+      "body": "个人作品集既要 <strong>给访客看成品</strong>，也要 <strong>给自己和 Agent 一份可签收的维护契约</strong>。若全堆在一个 Git 仓里，公开推送时容易夹带备忘路径、未脱敏链接，或在档案里复制一遍商号长文，双份维护。\n\npersonal-pages 项目的目的，是把 <strong>可公开的成稿</strong>（biggerthan1102.github.io）和 <strong>项目档案</strong>（studio-projects/personal-pages 下的 BRIEF、设计签收、TECH）分开，再用门禁保证「聊天里随口改的」不会无声上线。\n\nrepo 自身是<strong>自包含</strong>的：可运行实现、内容数据、版式规则与来源脚本都在仓内；不出现上层分层与中间层档案的描述引用，隐私凭据 gitignore。访客只应感知长滚动首页、双卡轨与详情页。"
+    },
+    {
+      "id": "design",
+      "title": "怎么设计出来的",
+      "body": "<strong>首页整页数据驱动</strong>：页面只保留结构骨架，全部文案与卡片来自 <code>assets/data/home-content.json</code> 与 <code>assets/data/home-cards.json</code>。内容 JSON 不写 HTML 标签，结构化字段如 <code>{lead, accent}</code>、<code>{greeting, role, location}</code> 由渲染器还原 <code>.fw-semibold</code>、换行、副标与 <code>data-animate</code>，视觉与动画不因数据化而牺牲。侧栏锚点贯穿六段，<code>featured</code> / <code>more</code> 共用同一套卡片组件。\n\n<strong>统一详情入口</strong>：<code>detail.html?id=&lt;kind&gt;/&lt;slug&gt;</code> 按 id 读取 <code>assets/data/detail/&lt;kind&gt;/&lt;slug&gt;.json</code>，再由 <code>layoutRef</code> 配对 <code>assets/layout/detail/&lt;kind&gt;/&lt;slug&gt;.json</code>；不再为每篇维护 <code>featured/</code>、<code>more/</code> 薄壳 HTML。<code>detail-renderer.js</code> 把「写什么」（data：标题、正文、<code>media[]</code>、<code>relatedLinks</code>）与「长什么样」（layout：header、<code>sectionsLayout[]</code> 的枚举与段间 glue）按 <code>section.id</code> 合并，并写回 <code>body.dataset.detailKind / detailSlug</code> 保持侧栏锚点高亮。\n\n<strong>样式可查</strong>：<code>assets/layout/STYLE-CATALOG.md</code> 由规则 JSON 与实例自动生成，一表看全可用变体；<code>registry.json</code>、<code>media-blocks.json</code>、<code>section-transitions.json</code>、<code>content-layouts.json</code> 与 <code>layout-selection-rules.json</code> 是枚举与选用真相源。视觉沿用 Solosuter 侧栏与配色，用 bridge CSS 去掉模板 loader。<strong>notes 说明页不挪用代表项目实拍</strong>当「流程演示」，只用结构 SVG。"
+    },
+    {
+      "id": "build",
+      "title": "怎么做出来的（过程）",
+      "body": "演进路径是：PRD 锁定首页术语与详情 AC → 设计签收固定首页分段、hero、图廊块与段间 glue → dev 落地 <code>detail-renderer.js</code>、首页渲染器、规则登记与样式总表 → SELFTEST 记录 serve 端口与抽查路径 → qa/uat 对照 AC。\n\n<strong>取材与导入都在 repo 内完成</strong>：<code>scripts/import-notion.py</code> 处理 Notion 正文（代码块、行内代码、嵌套列表、图片代理、摘要），<code>scripts/fetch-weixin-sources.py</code> 依据 <code>sources/weixin-sources.md</code> 抓取；cookie 与私有缓存放 <code>sources/.private/</code> 并 gitignore。脱敏后只把正文写进 <code>assets/data/detail/</code>、版式写进 <code>assets/layout/detail/</code>，媒资归 <code>assets/media/&lt;项目&gt;/</code>，JSON 只改路径不重排 HTML。\n\n首页卡封面、详情头图、正文图廊分角色使用媒资；说明页以文字与结构图为主。里程碑回写 <strong>CHANGELOG</strong>；修改一律<strong>基于现状增删改查</strong>——不直接执行 git restore / reset 回退用户内容，也不触碰 git 索引。"
+    },
+    {
+      "id": "use",
+      "title": "可以怎么用",
+      "body": "<strong>访客</strong>：从 <code>/</code> 浏览；<code>/#featured</code>、<code>/#more-works</code> 深链；详情页侧栏回首页锚点\n<strong>作者改首页文案</strong>：只编辑 <code>assets/data/home-content.json</code>，字段保持结构化、不写 HTML 标签\n<strong>作者改详情文案/换图</strong>：编辑 <code>assets/data/detail/&lt;kind&gt;/&lt;slug&gt;.json</code> 与 <code>assets/media</code>\n<strong>作者改版式</strong>：编辑 <code>assets/layout/detail/&lt;kind&gt;/&lt;slug&gt;.json</code>，必要时对照 <code>STYLE-CATALOG.md</code> 与规则登记文件\n<strong>加一篇详情</strong>：增一对 data/layout JSON，在 <code>home-cards.json</code> 加一条卡，统一用 <code>detail.html?id=&lt;kind&gt;/&lt;slug&gt;</code> 访问\n<strong>本地预览</strong>：<code>./serve.sh</code>（8790）\n<strong>Agent</strong>：先读门禁交付物与 repo 内契约；改 repo 不引用上层描述，不把私有凭据提交进公开仓"
+    },
+    {
+      "id": "diagram",
+      "title": "成稿结构栈（示意）",
+      "body": "首页整页数据驱动、详情单入口按 id 配对 data/layout，以及仓内的规则与来源职责划分如下。",
+      "media": [
+        {
+          "src": "../assets/media/detail-template-stack.svg",
+          "alt": "首页数据、单入口详情、data/layout 对称与规则来源",
+          "caption": "成稿结构栈"
+        }
+      ]
+    },
+    {
+      "id": "bounds",
+      "title": "边界提醒",
+      "body": "<strong>repo 自包含</strong>：来源脚本、取材清单与内容数据属于 repo 自身，不写上层分层或中间层档案的描述；<code>sources/.private/</code>、<code>.fetch-cache</code>、私有 config 不进公开仓。\n\n档案目录不是第二套线上站；不要在说明详情里用代表项目的 App 截图充当「能力演示」。若 scope 要改首页段数、卡轨数据形状或 renderer 行为，按门禁收回 prd/design gate 再走 dev，而不是单对话里改完就算交付。"
+    }
+  ],
+  "relatedLinks": [
+  ]
+}
